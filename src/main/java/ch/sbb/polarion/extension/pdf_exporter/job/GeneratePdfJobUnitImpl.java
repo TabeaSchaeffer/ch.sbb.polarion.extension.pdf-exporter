@@ -35,6 +35,7 @@ import com.polarion.portal.internal.shared.navigation.ProjectScope;
 import com.polarion.portal.server.PObjectDataProvider;
 import com.polarion.subterra.base.SubterraURI;
 import com.polarion.subterra.base.data.model.internal.EnumType;
+import com.polarion.subterra.base.location.ILocation;
 import com.polarion.subterra.base.location.Location;
 
 import ch.sbb.polarion.extension.generic.exception.ObjectNotFoundException;
@@ -185,7 +186,7 @@ public class GeneratePdfJobUnitImpl extends AbstractJobUnit implements GenerateP
             if (pdfPath == null || pdfPath.isBlank()) {
                 throw new UserFriendlyRuntimeException("Parameter '%s' is required to resolve the document of work item '%s'.".formatted(PARAM_NAME_EXISTING_WORK_ITEM_ID, workItem.getId()));
             }
-            Location location = Location.getLocation(pdfPath).append(workItem.getId());
+            ILocation location = Location.getLocation(pdfPath).append(workItem.getId());
             IModule module = trackerService.getModuleManager().getModule(trackerService.getProjectsService().getProject(workItem.getProjectId()), location);
             if (module == null) {
                 throw new UserFriendlyRuntimeException("Document '%s' in project '%s' not found.".formatted(location.getLocationPath(), workItem.getProjectId()));

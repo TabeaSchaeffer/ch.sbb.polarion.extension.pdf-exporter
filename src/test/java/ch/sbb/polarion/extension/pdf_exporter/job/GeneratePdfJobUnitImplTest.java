@@ -33,6 +33,7 @@ import com.polarion.platform.jobs.IJobStatus;
 import com.polarion.platform.jobs.IJobUnitFactory;
 import com.polarion.platform.jobs.IProgressMonitor;
 import com.polarion.platform.persistence.IDataService;
+import com.polarion.platform.persistence.model.IPObject;
 import com.polarion.subterra.base.SubterraURI;
 import com.polarion.subterra.base.location.ILocation;
 import org.junit.jupiter.api.AfterEach;
@@ -94,7 +95,7 @@ class GeneratePdfJobUnitImplTest {
         NamedSettingsRegistry.INSTANCE.getAll().clear();
     }
 
-    private IJobStatus run(Object target, Map<String, String> args) {
+    private IJobStatus run(IPObject target, Map<String, String> args) {
         jobUnit.setObjectUri(OBJECT_URI);
         jobUnit.setArguments(new Arguments(args));
         jobUnit.setContext(mock(ICallContext.class));
