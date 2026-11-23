@@ -86,8 +86,9 @@
             org.apache.tika;resolution:=optional
             org.apache.httpcomponents.httpclient, org.apache.httpcomponents.httpcore (used by
               CustomResourceUrlResolver to pin a request to the addresses ResourceUrlPolicy vetted)
+            com.polarion.platform.jobs (PdfExportFunction and GeneratePdfJobUnitImpl use the job API)
         -->
-        <maven-jar-plugin.Require-Bundle.extension>com.polarion.alm.wiki,org.jsoup,net.bytebuddy.byte-buddy,org.apache.tika.patched;resolution:=optional,org.apache.tika;resolution:=optional,org.apache.httpcomponents.httpclient,org.apache.httpcomponents.httpcore</maven-jar-plugin.Require-Bundle.extension>
+        <maven-jar-plugin.Require-Bundle.extension>com.polarion.alm.wiki,org.jsoup,net.bytebuddy.byte-buddy,org.apache.tika.patched;resolution:=optional,org.apache.tika;resolution:=optional,org.apache.httpcomponents.httpclient,org.apache.httpcomponents.httpcore,com.polarion.platform.jobs</maven-jar-plugin.Require-Bundle.extension>
         <maven-jar-plugin.Require-Bundle>${maven-jar-plugin.Require-Bundle.common},${maven-jar-plugin.Require-Bundle.extension}</maven-jar-plugin.Require-Bundle>
         <!-- How many test classes run at once with WeasyPrint -->
         <tests.parallelism>4</tests.parallelism>
