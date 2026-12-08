@@ -225,22 +225,22 @@ class PdfExporterPolarionServiceTest {
         when(module.getModuleLocation()).thenReturn(location);
         when(location.getLocationPath()).thenReturn("someSpaceId/documentName");
         IPObjectList matchingDocuments = new PObjectList(dataService, List.of(module));
-        when(dataService.searchInstances(IModule.PROTO, "matching", "name")).thenReturn(matchingDocuments);
+        when(dataService.searchInstances(IModule.PROTO, PdfExporterPolarionService.scopedMatchingQuery("someProjectId", "matching"), "name")).thenReturn(matchingDocuments);
         IPObjectList notMatchingDocuments = new PObjectList(dataService, List.of());
-        when(dataService.searchInstances(IModule.PROTO, "not_matching", "name")).thenReturn(notMatchingDocuments);
+        when(dataService.searchInstances(IModule.PROTO, PdfExporterPolarionService.scopedMatchingQuery("someProjectId", "not_matching"), "name")).thenReturn(notMatchingDocuments);
 
         IRichPage page = mock(IRichPage.class);
         when(page.getProjectId()).thenReturn("someProjectId");
         when(page.getSpaceId()).thenReturn("someSpaceId");
         when(page.getPageName()).thenReturn("pageName");
         IPObjectList matchingPages = new PObjectList(dataService, List.of(page));
-        when(dataService.searchInstances(IRichPage.PROTO, "matching", "name")).thenReturn(matchingPages);
+        when(dataService.searchInstances(IRichPage.PROTO, PdfExporterPolarionService.scopedMatchingQuery("someProjectId", "matching"), "name")).thenReturn(matchingPages);
         IPObjectList notMatchingPages = new PObjectList(dataService, List.of());
-        when(dataService.searchInstances(IRichPage.PROTO, "not_matching", "name")).thenReturn(notMatchingPages);
+        when(dataService.searchInstances(IRichPage.PROTO, PdfExporterPolarionService.scopedMatchingQuery("someProjectId", "not_matching"), "name")).thenReturn(notMatchingPages);
 
         IPObjectList emptyTestRuns = new PObjectList(dataService, List.of());
-        when(dataService.searchInstances(ITestRun.PROTO, "matching", "name")).thenReturn(emptyTestRuns);
-        when(dataService.searchInstances(ITestRun.PROTO, "not_matching", "name")).thenReturn(emptyTestRuns);
+        when(dataService.searchInstances(ITestRun.PROTO, PdfExporterPolarionService.scopedMatchingQuery("someProjectId", "matching"), "name")).thenReturn(emptyTestRuns);
+        when(dataService.searchInstances(ITestRun.PROTO, PdfExporterPolarionService.scopedMatchingQuery("someProjectId", "not_matching"), "name")).thenReturn(emptyTestRuns);
 
         String projectId = "someProjectId";
         String spaceId = "someSpaceId";
@@ -308,15 +308,15 @@ class PdfExporterPolarionServiceTest {
 
         // Search returns both unresolvable and resolvable documents
         IPObjectList mixedDocuments = new PObjectList(dataService, List.of(unresolvableModule, resolvableModule));
-        when(dataService.searchInstances(IModule.PROTO, "mixed_query", "name")).thenReturn(mixedDocuments);
-        when(dataService.searchInstances(IRichPage.PROTO, "mixed_query", "name")).thenReturn(new PObjectList(dataService, List.of()));
-        when(dataService.searchInstances(ITestRun.PROTO, "mixed_query", "name")).thenReturn(new PObjectList(dataService, List.of()));
+        when(dataService.searchInstances(IModule.PROTO, PdfExporterPolarionService.scopedMatchingQuery("someProjectId", "mixed_query"), "name")).thenReturn(mixedDocuments);
+        when(dataService.searchInstances(IRichPage.PROTO, PdfExporterPolarionService.scopedMatchingQuery("someProjectId", "mixed_query"), "name")).thenReturn(new PObjectList(dataService, List.of()));
+        when(dataService.searchInstances(ITestRun.PROTO, PdfExporterPolarionService.scopedMatchingQuery("someProjectId", "mixed_query"), "name")).thenReturn(new PObjectList(dataService, List.of()));
 
         // Search returns only unresolvable documents
         IPObjectList unresolvableOnly = new PObjectList(dataService, List.of(unresolvableModule));
-        when(dataService.searchInstances(IModule.PROTO, "unresolvable_only", "name")).thenReturn(unresolvableOnly);
-        when(dataService.searchInstances(IRichPage.PROTO, "unresolvable_only", "name")).thenReturn(new PObjectList(dataService, List.of()));
-        when(dataService.searchInstances(ITestRun.PROTO, "unresolvable_only", "name")).thenReturn(new PObjectList(dataService, List.of()));
+        when(dataService.searchInstances(IModule.PROTO, PdfExporterPolarionService.scopedMatchingQuery("someProjectId", "unresolvable_only"), "name")).thenReturn(unresolvableOnly);
+        when(dataService.searchInstances(IRichPage.PROTO, PdfExporterPolarionService.scopedMatchingQuery("someProjectId", "unresolvable_only"), "name")).thenReturn(new PObjectList(dataService, List.of()));
+        when(dataService.searchInstances(ITestRun.PROTO, PdfExporterPolarionService.scopedMatchingQuery("someProjectId", "unresolvable_only"), "name")).thenReturn(new PObjectList(dataService, List.of()));
 
         String projectId = "someProjectId";
         String spaceId = "someSpaceId";
@@ -349,6 +349,25 @@ class PdfExporterPolarionServiceTest {
     }
 
     @Test
+    void testMatchingQueryIsLimitedToTheProjectAndTheObjectKind() {
+        IDataService dataService = mock(IDataService.class);
+        when(trackerService.getDataService()).thenReturn(dataService);
+        when(stylePackageSettings.readNames("")).thenReturn(List.of());
+        when(stylePackageSettings.readNames(ScopeUtils.getScopeFromProject("someProjectId"))).thenReturn(List.of(
+                SettingName.builder().id("id1").name("draft").scope("project/someProjectId/").build()));
+        when(stylePackageSettings.read(eq("project/someProjectId/"), eq(SettingId.fromName("draft")), isNull()))
+                .thenReturn(StylePackageModel.builder().weight(10f).matchingQuery("status:sDraft").build());
+        when(stylePackageSettings.defaultValues()).thenReturn(StylePackageModel.builder().weight(0f).build());
+
+        service.getMostSuitableStylePackageModel(new DocIdentifier("someProjectId", "someSpaceId", "documentName"));
+
+        String scoped = "(status:sDraft) AND project.id:\"someProjectId\"";
+        verify(dataService).searchInstances(IModule.PROTO, scoped, "name");
+        verify(dataService).searchInstances(IRichPage.PROTO, scoped, "name");
+        verify(dataService, never()).searchInstances(eq(ITestRun.PROTO), anyString(), anyString());
+    }
+
+    @Test
     @SuppressWarnings("rawtypes")
     void testStylePackageSuitabilityForTestRunWithNullSpaceId() {
         IDataService dataService = mock(IDataService.class);
@@ -375,9 +394,9 @@ class PdfExporterPolarionServiceTest {
         when(page.getSpaceId()).thenReturn("space");
         when(page.getPageName()).thenReturn("SomePage");
 
-        when(dataService.searchInstances(ITestRun.PROTO, "testrun_query", "name")).thenReturn(new PObjectList(dataService, List.of(testRun)));
-        when(dataService.searchInstances(IModule.PROTO, "testrun_query", "name")).thenReturn(new PObjectList(dataService, List.of(module)));
-        when(dataService.searchInstances(IRichPage.PROTO, "testrun_query", "name")).thenReturn(new PObjectList(dataService, List.of(page)));
+        when(dataService.searchInstances(ITestRun.PROTO, PdfExporterPolarionService.scopedMatchingQuery("someProjectId", "testrun_query"), "name")).thenReturn(new PObjectList(dataService, List.of(testRun)));
+        when(dataService.searchInstances(IModule.PROTO, PdfExporterPolarionService.scopedMatchingQuery("someProjectId", "testrun_query"), "name")).thenReturn(new PObjectList(dataService, List.of(module)));
+        when(dataService.searchInstances(IRichPage.PROTO, PdfExporterPolarionService.scopedMatchingQuery("someProjectId", "testrun_query"), "name")).thenReturn(new PObjectList(dataService, List.of(page)));
 
         String projectId = "someProjectId";
 
@@ -420,9 +439,9 @@ class PdfExporterPolarionServiceTest {
         ILocation location = mock(ILocation.class);
         when(module.getModuleLocation()).thenReturn(location);
         when(location.getLocationPath()).thenReturn("space/Doc1");
-        when(dataService.searchInstances(IModule.PROTO, "doc_query", "name")).thenReturn(new PObjectList(dataService, List.of(module)));
-        when(dataService.searchInstances(IRichPage.PROTO, "doc_query", "name")).thenReturn(new PObjectList(dataService, List.of()));
-        when(dataService.searchInstances(ITestRun.PROTO, "doc_query", "name")).thenReturn(new PObjectList(dataService, List.of()));
+        when(dataService.searchInstances(IModule.PROTO, PdfExporterPolarionService.scopedMatchingQuery("someProjectId", "doc_query"), "name")).thenReturn(new PObjectList(dataService, List.of(module)));
+        when(dataService.searchInstances(IRichPage.PROTO, PdfExporterPolarionService.scopedMatchingQuery("someProjectId", "doc_query"), "name")).thenReturn(new PObjectList(dataService, List.of()));
+        when(dataService.searchInstances(ITestRun.PROTO, PdfExporterPolarionService.scopedMatchingQuery("someProjectId", "doc_query"), "name")).thenReturn(new PObjectList(dataService, List.of()));
 
         String projectId = "someProjectId";
         Collection<SettingName> settingNames = List.of(
@@ -460,11 +479,11 @@ class PdfExporterPolarionServiceTest {
         when(unknownDoc.getProjectId()).thenReturn("proj");
 
         // Module and RichPage return non-matching results, so stream must reach ITestRun
-        when(dataService.searchInstances(IModule.PROTO, "failing_query", "name")).thenReturn(new PObjectList(dataService, List.of(unknownDoc)));
-        when(dataService.searchInstances(IRichPage.PROTO, "failing_query", "name")).thenReturn(new PObjectList(dataService, List.of()));
+        when(dataService.searchInstances(IModule.PROTO, PdfExporterPolarionService.scopedMatchingQuery("someProjectId", "failing_query"), "name")).thenReturn(new PObjectList(dataService, List.of(unknownDoc)));
+        when(dataService.searchInstances(IRichPage.PROTO, PdfExporterPolarionService.scopedMatchingQuery("someProjectId", "failing_query"), "name")).thenReturn(new PObjectList(dataService, List.of()));
 
         // ITestRun search throws — query not compatible with this prototype
-        when(dataService.searchInstances(ITestRun.PROTO, "failing_query", "name")).thenThrow(new RuntimeException("Unsupported field for TestRun"));
+        when(dataService.searchInstances(ITestRun.PROTO, PdfExporterPolarionService.scopedMatchingQuery("someProjectId", "failing_query"), "name")).thenThrow(new RuntimeException("Unsupported field for TestRun"));
 
         Collection<SettingName> settingNames = List.of(
                 SettingName.builder().id("id1").name("pkg").scope("project/proj/").build()
@@ -490,15 +509,15 @@ class PdfExporterPolarionServiceTest {
         when(trackerService.getDataService()).thenReturn(dataService);
 
         // IModule throws
-        when(dataService.searchInstances(IModule.PROTO, "mixed_fail_query", "name")).thenThrow(new RuntimeException("Bad query for Module"));
+        when(dataService.searchInstances(IModule.PROTO, PdfExporterPolarionService.scopedMatchingQuery("proj", "mixed_fail_query"), "name")).thenThrow(new RuntimeException("Bad query for Module"));
         // IRichPage returns empty
-        when(dataService.searchInstances(IRichPage.PROTO, "mixed_fail_query", "name")).thenReturn(new PObjectList(dataService, List.of()));
+        when(dataService.searchInstances(IRichPage.PROTO, PdfExporterPolarionService.scopedMatchingQuery("proj", "mixed_fail_query"), "name")).thenReturn(new PObjectList(dataService, List.of()));
         // ITestRun returns a match
         ITestRun testRun = mock(ITestRun.class);
         when(testRun.isUnresolvable()).thenReturn(false);
         when(testRun.getProjectId()).thenReturn("proj");
         when(testRun.getId()).thenReturn("TR-1");
-        when(dataService.searchInstances(ITestRun.PROTO, "mixed_fail_query", "name")).thenReturn(new PObjectList(dataService, List.of(testRun)));
+        when(dataService.searchInstances(ITestRun.PROTO, PdfExporterPolarionService.scopedMatchingQuery("proj", "mixed_fail_query"), "name")).thenReturn(new PObjectList(dataService, List.of(testRun)));
 
         Collection<SettingName> settingNames = List.of(
                 SettingName.builder().id("id1").name("pkg").scope("project/proj/").build()

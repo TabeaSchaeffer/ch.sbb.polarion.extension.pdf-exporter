@@ -162,11 +162,22 @@ public class PdfExporterPolarionService extends PolarionService {
             return true;
         } else {
             IDataService dataService = getTrackerService().getDataService();
-            return Stream.of(IModule.PROTO, IRichPage.PROTO, ITestRun.PROTO)
-                    .flatMap(proto -> searchInstancesSafe(dataService, proto, model.getMatchingQuery()))
+            String query = scopedMatchingQuery(projectId, model.getMatchingQuery());
+            // A test run is identified without a space, documents and wiki pages always live in one.
+            Stream<String> protos = spaceId == null ? Stream.of(ITestRun.PROTO) : Stream.of(IModule.PROTO, IRichPage.PROTO);
+            return protos
+                    .flatMap(proto -> searchInstancesSafe(dataService, proto, query))
                     .filter(document -> !document.isUnresolvable())
                     .anyMatch(suitableDocument -> sameDocument(projectId, spaceId, documentName, suitableDocument));
         }
+    }
+
+    /**
+     * Restricts a style package's matching query to the exported object's project. Only objects of that project can
+     * match, and an unrestricted query loads every matching object of the server, which takes minutes on a large one.
+     */
+    static @NotNull String scopedMatchingQuery(@Nullable String projectId, @NotNull String matchingQuery) {
+        return projectId == null ? matchingQuery : "(" + matchingQuery + ") AND project.id:\"" + projectId + "\"";
     }
 
     @SuppressWarnings({"unchecked", "java:S1166"})

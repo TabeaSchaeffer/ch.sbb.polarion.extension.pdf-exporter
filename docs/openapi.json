@@ -1,2780 +1,2470 @@
 {
-  "openapi": "3.0.1",
-  "info": {
-    "title": "PDF Exporter REST API",
-    "version": "v1"
+  "openapi" : "3.0.1",
+  "info" : {
+    "title" : "PDF Exporter REST API",
+    "version" : "v1"
   },
-  "paths": {
-    "/api/bulk-processing/status": {
-      "get": {
-        "operationId": "getBulkProcessingServiceStatus",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/BulkProcessingServiceStatus"
+  "tags" : [ {
+    "description" : "Operations related to PDF-exporter settings management",
+    "name" : "Settings"
+  } ],
+  "paths" : {
+    "/api/bulk-processing/status" : {
+      "get" : {
+        "operationId" : "getBulkProcessingServiceStatus",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BulkProcessingServiceStatus"
                 }
               }
             },
-            "description": "Bulk processing service status"
+            "description" : "Bulk processing service status"
           }
         },
-        "summary": "Checks if the bulk processing service is available",
-        "tags": [
-          "Utility resources"
-        ]
+        "summary" : "Checks if the bulk processing service is available",
+        "tags" : [ "Utility resources" ]
       }
     },
-    "/api/configuration-properties": {
-      "get": {
-        "operationId": "getConfigurationProperties",
-        "responses": {
-          "default": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ConfigurationPropertiesModel"
+    "/api/configuration-properties" : {
+      "get" : {
+        "operationId" : "getConfigurationProperties",
+        "responses" : {
+          "default" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ConfigurationPropertiesModel"
                 }
               }
             },
-            "description": "Configuration properties"
+            "description" : "Configuration properties"
           }
         },
-        "summary": "Returns the extension configuration properties (active and obsolete)",
-        "tags": [
-          "Extension Information"
-        ]
+        "summary" : "Returns the extension configuration properties (active and obsolete)",
+        "tags" : [ "Extension Information" ]
       }
     },
-    "/api/configuration-status": {
-      "get": {
-        "operationId": "getConfigurationStatus",
-        "parameters": [
-          {
-            "description": "Scope to evaluate the status for, e.g. 'project/elibrary/'",
-            "in": "query",
-            "name": "scope",
-            "schema": {
-              "type": "string"
-            }
+    "/api/configuration-status" : {
+      "get" : {
+        "operationId" : "getConfigurationStatus",
+        "parameters" : [ {
+          "description" : "Scope to evaluate the status for, e.g. 'project/elibrary/'",
+          "in" : "query",
+          "name" : "scope",
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "responses": {
-          "default": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/ConfigurationStatus"
-                  },
-                  "type": "array"
+        } ],
+        "responses" : {
+          "default" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ConfigurationStatus"
+                  }
                 }
               }
             },
-            "description": "Configuration status entries"
+            "description" : "Configuration status entries"
           }
         },
-        "summary": "Returns the extension configuration status for the given scope",
-        "tags": [
-          "Extension Information"
-        ]
+        "summary" : "Returns the extension configuration status for the given scope",
+        "tags" : [ "Extension Information" ]
       }
     },
-    "/api/configuration/bulk-processing": {
-      "get": {
-        "description": "Retrieves the status of the Bulk Processing Service configuration.",
-        "operationId": "checkBulkProcessing",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/ConfigurationStatus"
-                  },
-                  "type": "array"
+    "/api/configuration/bulk-processing" : {
+      "get" : {
+        "description" : "Retrieves the status of the Bulk Processing Service configuration.",
+        "operationId" : "checkBulkProcessing",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ConfigurationStatus"
+                  }
                 }
               }
             },
-            "description": "Successfully retrieved Bulk Processing Service configuration"
+            "description" : "Successfully retrieved Bulk Processing Service configuration"
           }
         },
-        "summary": "Checks Bulk Processing Service configuration",
-        "tags": [
-          "Configuration status"
-        ]
+        "summary" : "Checks Bulk Processing Service configuration",
+        "tags" : [ "Configuration status" ]
       }
     },
-    "/api/configuration/cors-config": {
-      "get": {
-        "description": "Retrieves the status of the CORS configuration.",
-        "operationId": "checkCORSConfig",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ConfigurationStatus"
+    "/api/configuration/cors-config" : {
+      "get" : {
+        "description" : "Retrieves the status of the CORS configuration.",
+        "operationId" : "checkCORSConfig",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ConfigurationStatus"
                 }
               }
             },
-            "description": "Successfully retrieved CORS configuration"
+            "description" : "Successfully retrieved CORS configuration"
           }
         },
-        "summary": "Checks CORS configuration",
-        "tags": [
-          "Configuration status"
-        ]
+        "summary" : "Checks CORS configuration",
+        "tags" : [ "Configuration status" ]
       }
     },
-    "/api/configuration/default-settings": {
-      "get": {
-        "operationId": "checkDefaultSettings",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "scope",
-            "schema": {
-              "default": "",
-              "type": "string"
-            }
+    "/api/configuration/default-settings" : {
+      "get" : {
+        "operationId" : "checkDefaultSettings",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "scope",
+          "schema" : {
+            "type" : "string",
+            "default" : ""
           }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ConfigurationStatus"
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ConfigurationStatus"
                 }
               }
             },
-            "description": "Successfully retrieved default settings configuration"
+            "description" : "Successfully retrieved default settings configuration"
           }
         },
-        "summary": "Checks default settings configuration",
-        "tags": [
-          "Configuration status"
-        ]
+        "summary" : "Checks default settings configuration",
+        "tags" : [ "Configuration status" ]
       }
     },
-    "/api/configuration/dle-toolbar-config": {
-      "get": {
-        "operationId": "checkDleToolbarConfig",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ConfigurationStatus"
+    "/api/configuration/dle-toolbar-config" : {
+      "get" : {
+        "operationId" : "checkDleToolbarConfig",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ConfigurationStatus"
                 }
               }
             },
-            "description": "Successfully retrieved DLE Toolbar configuration"
+            "description" : "Successfully retrieved DLE Toolbar configuration"
           }
         },
-        "summary": "Checks DLE Toolbar configuration",
-        "tags": [
-          "Configuration status"
-        ]
+        "summary" : "Checks DLE Toolbar configuration",
+        "tags" : [ "Configuration status" ]
       }
     },
-    "/api/configuration/document-properties-pane-config": {
-      "get": {
-        "operationId": "checkDocumentPropertiesPaneConfig",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "scope",
-            "schema": {
-              "default": "",
-              "type": "string"
-            }
+    "/api/configuration/document-properties-pane-config" : {
+      "get" : {
+        "operationId" : "checkDocumentPropertiesPaneConfig",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "scope",
+          "schema" : {
+            "type" : "string",
+            "default" : ""
           }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ConfigurationStatus"
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ConfigurationStatus"
                 }
               }
             },
-            "description": "Successfully retrieved document properties pane configuration"
+            "description" : "Successfully retrieved document properties pane configuration"
           }
         },
-        "summary": "Checks document properties pane configuration",
-        "tags": [
-          "Configuration status"
-        ]
+        "summary" : "Checks document properties pane configuration",
+        "tags" : [ "Configuration status" ]
       }
     },
-    "/api/configuration/live-report-config": {
-      "get": {
-        "operationId": "checkLiveReportConfig",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ConfigurationStatus"
+    "/api/configuration/live-report-config" : {
+      "get" : {
+        "operationId" : "checkLiveReportConfig",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ConfigurationStatus"
                 }
               }
             },
-            "description": "Successfully retrieved Live Report configuration"
+            "description" : "Successfully retrieved Live Report configuration"
           }
         },
-        "summary": "Checks Live Report configuration",
-        "tags": [
-          "Configuration status"
-        ]
+        "summary" : "Checks Live Report configuration",
+        "tags" : [ "Configuration status" ]
       }
     },
-    "/api/configuration/weasyprint": {
-      "get": {
-        "description": "Retrieves the status of the WeasyPrint configuration.",
-        "operationId": "checkWeasyPrint",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/ConfigurationStatus"
-                  },
-                  "type": "array"
+    "/api/configuration/weasyprint" : {
+      "get" : {
+        "description" : "Retrieves the status of the WeasyPrint configuration.",
+        "operationId" : "checkWeasyPrint",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ConfigurationStatus"
+                  }
                 }
               }
             },
-            "description": "Successfully retrieved WeasyPrint configuration"
+            "description" : "Successfully retrieved WeasyPrint configuration"
           }
         },
-        "summary": "Checks WeasyPrint configuration",
-        "tags": [
-          "Configuration status"
-        ]
+        "summary" : "Checks WeasyPrint configuration",
+        "tags" : [ "Configuration status" ]
       }
     },
-    "/api/context": {
-      "get": {
-        "operationId": "getContext",
-        "responses": {
-          "default": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Context"
+    "/api/context" : {
+      "get" : {
+        "operationId" : "getContext",
+        "responses" : {
+          "default" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Context"
                 }
               }
             },
-            "description": "Context information"
+            "description" : "Context information"
           }
         },
-        "summary": "Returns basic context information of Polarion's extension",
-        "tags": [
-          "Extension Information"
-        ]
+        "summary" : "Returns basic context information of Polarion's extension",
+        "tags" : [ "Extension Information" ]
       }
     },
-    "/api/convert": {
-      "post": {
-        "operationId": "convertToPdf",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ExportParams"
+    "/api/convert" : {
+      "post" : {
+        "operationId" : "convertToPdf",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ExportParams"
               }
             }
           },
-          "description": "Export parameters to generate the PDF",
-          "required": true
+          "description" : "Export parameters to generate the PDF",
+          "required" : true
         },
-        "responses": {
-          "200": {
-            "content": {
-              "application/pdf": {}
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/pdf" : { }
             },
-            "description": "Content of PDF document as a byte array",
-            "headers": {
-              "Blocked-Resources": {
-                "description": "Addresses of the resources which were not embedded, the Polarion log names the reason of each",
-                "schema": {
-                  "type": "string"
+            "description" : "Content of PDF document as a byte array",
+            "headers" : {
+              "Blocked-Resources" : {
+                "description" : "Addresses of the resources which were not embedded, the Polarion log names the reason of each",
+                "schema" : {
+                  "type" : "string"
                 },
-                "style": "simple"
+                "style" : "simple"
               },
-              "Blocked-Resources-Count": {
-                "description": "Count of resources which were not embedded into the document",
-                "schema": {
-                  "type": "string"
+              "Blocked-Resources-Count" : {
+                "description" : "Count of resources which were not embedded into the document",
+                "schema" : {
+                  "type" : "string"
                 },
-                "style": "simple"
+                "style" : "simple"
               },
-              "Content-Disposition": {
-                "description": "To inform a browser that the response is a downloadable attachment",
-                "schema": {
-                  "type": "string"
+              "Content-Disposition" : {
+                "description" : "To inform a browser that the response is a downloadable attachment",
+                "schema" : {
+                  "type" : "string"
                 },
-                "style": "simple"
+                "style" : "simple"
               },
-              "Export-Filename": {
-                "description": "File name for converted PDF document",
-                "schema": {
-                  "type": "string"
+              "Export-Filename" : {
+                "description" : "File name for converted PDF document",
+                "schema" : {
+                  "type" : "string"
                 },
-                "style": "simple"
+                "style" : "simple"
               },
-              "Missing-WorkItem-Attachments-Count": {
-                "description": "Unavailable work item attachments count",
-                "schema": {
-                  "type": "string"
+              "Missing-WorkItem-Attachments-Count" : {
+                "description" : "Unavailable work item attachments count",
+                "schema" : {
+                  "type" : "string"
                 },
-                "style": "simple"
+                "style" : "simple"
               },
-              "PDF-Variant-Compliant": {
-                "description": "Boolean value if resulting PDF is compliant to selected PDF variant",
-                "schema": {
-                  "type": "string"
+              "PDF-Variant-Compliant" : {
+                "description" : "Boolean value if resulting PDF is compliant to selected PDF variant",
+                "schema" : {
+                  "type" : "string"
                 },
-                "style": "simple"
+                "style" : "simple"
               },
-              "WorkItem-IDs-With-Missing-Attachment": {
-                "description": "Work items contained unavailable attachments",
-                "schema": {
-                  "type": "string"
+              "WorkItem-IDs-With-Missing-Attachment" : {
+                "description" : "Work items contained unavailable attachments",
+                "schema" : {
+                  "type" : "string"
                 },
-                "style": "simple"
+                "style" : "simple"
               }
             }
           }
         },
-        "summary": "Returns requested Polarion's document converted to PDF",
-        "tags": [
-          "PDF Processing"
-        ]
+        "summary" : "Returns requested Polarion's document converted to PDF",
+        "tags" : [ "PDF Processing" ]
       }
     },
-    "/api/convert/html": {
-      "post": {
-        "operationId": "convertHtmlToPdf",
-        "parameters": [
-          {
-            "description": "default value: portrait",
-            "in": "query",
-            "name": "orientation",
-            "schema": {
-              "description": "Orientation of the output document",
-              "enum": [
-                "PORTRAIT",
-                "LANDSCAPE"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "description": "default value: A4",
-            "in": "query",
-            "name": "paperSize",
-            "schema": {
-              "description": "Standard paper sizes",
-              "enum": [
-                "A5",
-                "A4",
-                "A3",
-                "B5",
-                "B4",
-                "JIS_B5",
-                "JIS_B4",
-                "LETTER",
-                "LEGAL",
-                "LEDGER"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "description": "default value: pdf/a-2b",
-            "in": "query",
-            "name": "pdfVariant",
-            "schema": {
-              "description": "PDF variants",
-              "enum": [
-                "PDF_A_1A",
-                "PDF_A_1B",
-                "PDF_A_2A",
-                "PDF_A_2B",
-                "PDF_A_2U",
-                "PDF_A_3A",
-                "PDF_A_3B",
-                "PDF_A_3U",
-                "PDF_A_4E",
-                "PDF_A_4F",
-                "PDF_A_4U",
-                "PDF_UA_1",
-                "PDF_UA_2"
-              ],
-              "type": "string"
-            }
-          },
-          {
-            "description": "default value: false",
-            "in": "query",
-            "name": "fitToPage",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
-            "description": "default value: document.pdf",
-            "in": "query",
-            "name": "fileName",
-            "schema": {
-              "type": "string"
-            }
+    "/api/convert/html" : {
+      "post" : {
+        "operationId" : "convertHtmlToPdf",
+        "parameters" : [ {
+          "description" : "default value: portrait",
+          "in" : "query",
+          "name" : "orientation",
+          "schema" : {
+            "type" : "string",
+            "description" : "Orientation of the output document",
+            "enum" : [ "PORTRAIT", "LANDSCAPE" ]
           }
-        ],
-        "requestBody": {
-          "content": {
-            "text/html": {
-              "schema": {
-                "type": "string"
+        }, {
+          "description" : "default value: A4",
+          "in" : "query",
+          "name" : "paperSize",
+          "schema" : {
+            "type" : "string",
+            "description" : "Standard paper sizes",
+            "enum" : [ "A5", "A4", "A3", "B5", "B4", "JIS_B5", "JIS_B4", "LETTER", "LEGAL", "LEDGER" ]
+          }
+        }, {
+          "description" : "default value: pdf/a-2b",
+          "in" : "query",
+          "name" : "pdfVariant",
+          "schema" : {
+            "type" : "string",
+            "description" : "PDF variants",
+            "enum" : [ "PDF_A_1A", "PDF_A_1B", "PDF_A_2A", "PDF_A_2B", "PDF_A_2U", "PDF_A_3A", "PDF_A_3B", "PDF_A_3U", "PDF_A_4E", "PDF_A_4F", "PDF_A_4U", "PDF_UA_1", "PDF_UA_2" ]
+          }
+        }, {
+          "description" : "default value: false",
+          "in" : "query",
+          "name" : "fitToPage",
+          "schema" : {
+            "type" : "boolean"
+          }
+        }, {
+          "description" : "default value: document.pdf",
+          "in" : "query",
+          "name" : "fileName",
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "text/html" : {
+              "schema" : {
+                "type" : "string"
               }
             }
           },
-          "description": "input html (must include html and body elements)"
+          "description" : "input html (must include html and body elements)"
         },
-        "responses": {
-          "200": {
-            "content": {
-              "application/pdf": {}
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/pdf" : { }
             },
-            "description": "Content of PDF document as a byte array",
-            "headers": {
-              "Blocked-Resources": {
-                "description": "Addresses of the resources which were not embedded, the Polarion log names the reason of each",
-                "schema": {
-                  "type": "string"
+            "description" : "Content of PDF document as a byte array",
+            "headers" : {
+              "Blocked-Resources" : {
+                "description" : "Addresses of the resources which were not embedded, the Polarion log names the reason of each",
+                "schema" : {
+                  "type" : "string"
                 },
-                "style": "simple"
+                "style" : "simple"
               },
-              "Blocked-Resources-Count": {
-                "description": "Count of resources which were not embedded into the document",
-                "schema": {
-                  "type": "string"
+              "Blocked-Resources-Count" : {
+                "description" : "Count of resources which were not embedded into the document",
+                "schema" : {
+                  "type" : "string"
                 },
-                "style": "simple"
+                "style" : "simple"
               },
-              "Content-Disposition": {
-                "description": "To inform a browser that the response is a downloadable attachment",
-                "schema": {
-                  "type": "string"
+              "Content-Disposition" : {
+                "description" : "To inform a browser that the response is a downloadable attachment",
+                "schema" : {
+                  "type" : "string"
                 },
-                "style": "simple"
+                "style" : "simple"
               },
-              "Export-Filename": {
-                "description": "File name for converted PDF document",
-                "schema": {
-                  "type": "string"
+              "Export-Filename" : {
+                "description" : "File name for converted PDF document",
+                "schema" : {
+                  "type" : "string"
                 },
-                "style": "simple"
+                "style" : "simple"
               }
             }
           }
         },
-        "summary": "Converts input HTML to PDF",
-        "tags": [
-          "PDF Processing"
-        ]
+        "summary" : "Converts input HTML to PDF",
+        "tags" : [ "PDF Processing" ]
       }
     },
-    "/api/convert/jobs": {
-      "get": {
-        "operationId": "getAllPdfConverterJobs",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "string"
+    "/api/convert/jobs" : {
+      "get" : {
+        "operationId" : "getAllPdfConverterJobs",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "string"
                 }
               }
             },
-            "description": "Conversion jobs statuses"
+            "description" : "Conversion jobs statuses"
           }
         },
-        "summary": "Returns all active PDF conversion jobs statuses",
-        "tags": [
-          "PDF Processing"
-        ]
+        "summary" : "Returns all active PDF conversion jobs statuses",
+        "tags" : [ "PDF Processing" ]
       },
-      "post": {
-        "operationId": "startPdfConverterJob",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ExportParams"
+      "post" : {
+        "operationId" : "startPdfConverterJob",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ExportParams"
               }
             }
           },
-          "description": "Export parameters to generate the PDF",
-          "required": true
+          "description" : "Export parameters to generate the PDF",
+          "required" : true
         },
-        "responses": {
-          "202": {
-            "description": "Conversion process is started, job URI is returned in Location header"
+        "responses" : {
+          "202" : {
+            "description" : "Conversion process is started, job URI is returned in Location header"
           }
         },
-        "summary": "Starts asynchronous conversion job of Polarion's document to PDF",
-        "tags": [
-          "PDF Processing"
-        ]
+        "summary" : "Starts asynchronous conversion job of Polarion's document to PDF",
+        "tags" : [ "PDF Processing" ]
       }
     },
-    "/api/convert/jobs/{id}": {
-      "get": {
-        "operationId": "getPdfConverterJobStatus",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
+    "/api/convert/jobs/{id}" : {
+      "get" : {
+        "operationId" : "getPdfConverterJobStatus",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "responses": {
-          "202": {
-            "content": {
-              "application/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/JobDetails"
+        } ],
+        "responses" : {
+          "202" : {
+            "content" : {
+              "application/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/JobDetails"
                 }
               }
             },
-            "description": "Conversion job is still in progress"
+            "description" : "Conversion job is still in progress"
           },
-          "303": {
-            "content": {
-              "application/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/JobDetails"
+          "303" : {
+            "content" : {
+              "application/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/JobDetails"
                 }
               }
             },
-            "description": "Conversion job is finished successfully, Location header contains result URL"
+            "description" : "Conversion job is finished successfully, Location header contains result URL"
           },
-          "404": {
-            "description": "Conversion job id is unknown"
+          "404" : {
+            "description" : "Conversion job id is unknown"
           },
-          "409": {
-            "description": "Conversion job is failed or cancelled"
+          "409" : {
+            "description" : "Conversion job is failed or cancelled"
           }
         },
-        "summary": "Returns PDF conversion job status",
-        "tags": [
-          "PDF Processing"
-        ]
+        "summary" : "Returns PDF conversion job status",
+        "tags" : [ "PDF Processing" ]
       }
     },
-    "/api/convert/jobs/{id}/cancel": {
-      "post": {
-        "operationId": "cancelPdfConverterJob",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
+    "/api/convert/jobs/{id}/cancel" : {
+      "post" : {
+        "operationId" : "cancelPdfConverterJob",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "responses": {
-          "204": {
-            "description": "Cancellation request accepted"
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "Cancellation request accepted"
           },
-          "404": {
-            "description": "Conversion job id is unknown"
+          "404" : {
+            "description" : "Conversion job id is unknown"
           }
         },
-        "summary": "Cancels a running PDF conversion job",
-        "tags": [
-          "PDF Processing"
-        ]
+        "summary" : "Cancels a running PDF conversion job",
+        "tags" : [ "PDF Processing" ]
       }
     },
-    "/api/convert/jobs/{id}/result": {
-      "get": {
-        "operationId": "getPdfConverterJobResult",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
+    "/api/convert/jobs/{id}/result" : {
+      "get" : {
+        "operationId" : "getPdfConverterJobResult",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/pdf": {}
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/pdf" : { }
             },
-            "description": "Conversion job result is ready",
-            "headers": {
-              "Blocked-Resources": {
-                "description": "Addresses of the resources which were not embedded, the Polarion log names the reason of each",
-                "schema": {
-                  "type": "string"
+            "description" : "Conversion job result is ready",
+            "headers" : {
+              "Blocked-Resources" : {
+                "description" : "Addresses of the resources which were not embedded, the Polarion log names the reason of each",
+                "schema" : {
+                  "type" : "string"
                 },
-                "style": "simple"
+                "style" : "simple"
               },
-              "Blocked-Resources-Count": {
-                "description": "Count of resources which were not embedded into the document",
-                "schema": {
-                  "type": "string"
+              "Blocked-Resources-Count" : {
+                "description" : "Count of resources which were not embedded into the document",
+                "schema" : {
+                  "type" : "string"
                 },
-                "style": "simple"
+                "style" : "simple"
               },
-              "Content-Disposition": {
-                "description": "To inform a browser that the response is a downloadable attachment",
-                "schema": {
-                  "type": "string"
+              "Content-Disposition" : {
+                "description" : "To inform a browser that the response is a downloadable attachment",
+                "schema" : {
+                  "type" : "string"
                 },
-                "style": "simple"
+                "style" : "simple"
               },
-              "Export-Filename": {
-                "description": "File name for converted PDF document",
-                "schema": {
-                  "type": "string"
+              "Export-Filename" : {
+                "description" : "File name for converted PDF document",
+                "schema" : {
+                  "type" : "string"
                 },
-                "style": "simple"
+                "style" : "simple"
               },
-              "Missing-WorkItem-Attachments-Count": {
-                "description": "Unavailable work item attachments count",
-                "schema": {
-                  "type": "string"
+              "Missing-WorkItem-Attachments-Count" : {
+                "description" : "Unavailable work item attachments count",
+                "schema" : {
+                  "type" : "string"
                 },
-                "style": "simple"
+                "style" : "simple"
               },
-              "PDF-Variant-Compliant": {
-                "description": "Boolean value if resulting PDF is compliant to selected PDF variant",
-                "schema": {
-                  "type": "string"
+              "PDF-Variant-Compliant" : {
+                "description" : "Boolean value if resulting PDF is compliant to selected PDF variant",
+                "schema" : {
+                  "type" : "string"
                 },
-                "style": "simple"
+                "style" : "simple"
               },
-              "WorkItem-IDs-With-Missing-Attachment": {
-                "description": "Work items contained unavailable attachments",
-                "schema": {
-                  "type": "string"
+              "WorkItem-IDs-With-Missing-Attachment" : {
+                "description" : "Work items contained unavailable attachments",
+                "schema" : {
+                  "type" : "string"
                 },
-                "style": "simple"
+                "style" : "simple"
               }
             }
           },
-          "204": {
-            "description": "Conversion job is still in progress"
+          "204" : {
+            "description" : "Conversion job is still in progress"
           },
-          "404": {
-            "description": "Conversion job id is unknown"
+          "404" : {
+            "description" : "Conversion job id is unknown"
           },
-          "409": {
-            "description": "Conversion job is failed, cancelled or result is unreachable"
+          "409" : {
+            "description" : "Conversion job is failed, cancelled or result is unreachable"
           }
         },
-        "summary": "Returns PDF conversion job result",
-        "tags": [
-          "PDF Processing"
-        ]
+        "summary" : "Returns PDF conversion job result",
+        "tags" : [ "PDF Processing" ]
       }
     },
-    "/api/convert/merge/jobs": {
-      "post": {
-        "operationId": "startMergeExportJob",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "items": {
-                  "$ref": "#/components/schemas/ExportParams"
-                },
-                "type": "array"
+    "/api/convert/merge/jobs" : {
+      "post" : {
+        "operationId" : "startMergeExportJob",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "array",
+                "items" : {
+                  "$ref" : "#/components/schemas/ExportParams"
+                }
               }
             }
           }
         },
-        "responses": {
-          "202": {
-            "description": "Merge export job started, job URI is returned in Location header"
+        "responses" : {
+          "202" : {
+            "description" : "Merge export job started, job URI is returned in Location header"
           }
         },
-        "summary": "Starts asynchronous merge export job combining multiple documents into a single PDF",
-        "tags": [
-          "PDF Processing"
-        ]
+        "summary" : "Starts asynchronous merge export job combining multiple documents into a single PDF",
+        "tags" : [ "PDF Processing" ]
       }
     },
-    "/api/disclaimer": {
-      "get": {
-        "operationId": "getDisclaimer",
-        "responses": {
-          "default": {
-            "content": {
-              "text/html": {
-                "schema": {
-                  "type": "string"
+    "/api/disclaimer" : {
+      "get" : {
+        "operationId" : "getDisclaimer",
+        "responses" : {
+          "default" : {
+            "content" : {
+              "text/html" : {
+                "schema" : {
+                  "type" : "string"
                 }
               }
             },
-            "description": "HTML help article"
+            "description" : "HTML help article"
           }
         },
-        "summary": "Returns the build-generated DISCLAIMER help article shown on the Usage Disclaimer page",
-        "tags": [
-          "Extension Information"
-        ]
+        "summary" : "Returns the build-generated DISCLAIMER help article shown on the Usage Disclaimer page",
+        "tags" : [ "Extension Information" ]
       }
     },
-    "/api/document-language": {
-      "get": {
-        "operationId": "getDocumentLanguage",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "projectId",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "spaceId",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "documentName",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "revision",
-            "schema": {
-              "type": "string"
-            }
+    "/api/document-language" : {
+      "get" : {
+        "operationId" : "getDocumentLanguage",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "projectId",
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successfully retrieved document language"
+        }, {
+          "in" : "query",
+          "name" : "spaceId",
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "documentName",
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "revision",
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Successfully retrieved document language"
           }
         },
-        "summary": "Gets language of specified Polarion's document, defined in its custom field 'docLanguage'",
-        "tags": [
-          "Utility resources"
-        ]
+        "summary" : "Gets language of specified Polarion's document, defined in its custom field 'docLanguage'",
+        "tags" : [ "Utility resources" ]
       }
     },
-    "/api/export-filename": {
-      "post": {
-        "operationId": "getFileName",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ExportParams"
+    "/api/export-filename" : {
+      "post" : {
+        "operationId" : "getFileName",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ExportParams"
               }
             }
           },
-          "description": "Export parameters similar as for generation of PDF",
-          "required": true
+          "description" : "Export parameters similar as for generation of PDF",
+          "required" : true
         },
-        "responses": {
-          "200": {
-            "description": "Successfully generated filename"
+        "responses" : {
+          "200" : {
+            "description" : "Successfully generated filename"
           }
         },
-        "summary": "Gets a filename, prepared with velocity and placeholders",
-        "tags": [
-          "Utility resources"
-        ]
+        "summary" : "Gets a filename, prepared with velocity and placeholders",
+        "tags" : [ "Utility resources" ]
       }
     },
-    "/api/link-role-names": {
-      "get": {
-        "operationId": "readLinkRoleNames",
-        "parameters": [
-          {
-            "description": "Project scope in form project/<PROJECT_ID>/",
-            "in": "query",
-            "name": "scope",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
+    "/api/link-role-names" : {
+      "get" : {
+        "operationId" : "readLinkRoleNames",
+        "parameters" : [ {
+          "description" : "Project scope in form project/<PROJECT_ID>/",
+          "in" : "query",
+          "name" : "scope",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "type" : "string"
+                  }
                 }
               }
             },
-            "description": "Successfully retrieved list of link role names"
+            "description" : "Successfully retrieved list of link role names"
           }
         },
-        "summary": "Gets list of possible WorkItem link role names in specified project scope",
-        "tags": [
-          "Utility resources"
-        ]
+        "summary" : "Gets list of possible WorkItem link role names in specified project scope",
+        "tags" : [ "Utility resources" ]
       }
     },
-    "/api/permissions/export": {
-      "get": {
-        "operationId": "getExportPermission",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "projectId",
-            "schema": {
-              "type": "string"
-            }
+    "/api/permissions/export" : {
+      "get" : {
+        "operationId" : "getExportPermission",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "projectId",
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "responses": {
-          "default": {
-            "content": {
-              "application/json": {}
+        } ],
+        "responses" : {
+          "default" : {
+            "content" : {
+              "application/json" : { }
             },
-            "description": "default response"
+            "description" : "default response"
           }
         },
-        "summary": "Returns whether the current user is allowed to export PDF for the given project",
-        "tags": [
-          "PDF Processing"
-        ]
+        "summary" : "Returns whether the current user is allowed to export PDF for the given project",
+        "tags" : [ "PDF Processing" ]
       }
     },
-    "/api/prepared-html-content": {
-      "post": {
-        "operationId": "prepareHtmlContent",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ExportParams"
+    "/api/prepared-html-content" : {
+      "post" : {
+        "operationId" : "prepareHtmlContent",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ExportParams"
               }
             }
           },
-          "description": "Export parameters to generate the PDF",
-          "required": true
+          "description" : "Export parameters to generate the PDF",
+          "required" : true
         },
-        "responses": {
-          "200": {
-            "content": {
-              "text/html": {}
+        "responses" : {
+          "200" : {
+            "content" : {
+              "text/html" : { }
             },
-            "description": "Prepared HTML content"
+            "description" : "Prepared HTML content"
           }
         },
-        "summary": "Returns prepared HTML which will be used for PDF conversion using WeasyPrint",
-        "tags": [
-          "PDF Processing"
-        ]
+        "summary" : "Returns prepared HTML which will be used for PDF conversion using WeasyPrint",
+        "tags" : [ "PDF Processing" ]
       }
     },
-    "/api/projects/{projectId}/collections/{collectionId}/documents": {
-      "get": {
-        "operationId": "getDocumentsFromCollection",
-        "parameters": [
-          {
-            "description": "Project ID",
-            "in": "path",
-            "name": "projectId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "Collection ID",
-            "in": "path",
-            "name": "collectionId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "The specific revision of the provided collection",
-            "in": "query",
-            "name": "revision",
-            "schema": {
-              "type": "string"
-            }
+    "/api/projects/{projectId}/collections/{collectionId}/documents" : {
+      "get" : {
+        "operationId" : "getDocumentsFromCollection",
+        "parameters" : [ {
+          "description" : "Project ID",
+          "in" : "path",
+          "name" : "projectId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DocumentCollectionEntry"
+        }, {
+          "description" : "Collection ID",
+          "in" : "path",
+          "name" : "collectionId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "description" : "The specific revision of the provided collection",
+          "in" : "query",
+          "name" : "revision",
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DocumentCollectionEntry"
                 }
               }
             },
-            "description": "Successfully retrieved the list of documents in the collection"
+            "description" : "Successfully retrieved the list of documents in the collection"
           }
         },
-        "summary": "Get documents from collection",
-        "tags": [
-          "Collections"
-        ]
+        "summary" : "Get documents from collection",
+        "tags" : [ "Collections" ]
       }
     },
-    "/api/projects/{projectId}/name": {
-      "get": {
-        "operationId": "getProjectName",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "projectId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
+    "/api/projects/{projectId}/name" : {
+      "get" : {
+        "operationId" : "getProjectName",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "projectId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successfully retrieved project name"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Successfully retrieved project name"
           }
         },
-        "summary": "Gets name of specified Polarion's project",
-        "tags": [
-          "Utility resources"
-        ]
+        "summary" : "Gets name of specified Polarion's project",
+        "tags" : [ "Utility resources" ]
       }
     },
-    "/api/projects/{projectId}/testruns/{testRunId}/attachments": {
-      "get": {
-        "operationId": "getTestRunAttachments",
-        "parameters": [
-          {
-            "description": "Project ID",
-            "in": "path",
-            "name": "projectId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "TestRun ID",
-            "in": "path",
-            "name": "testRunId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "TestRun revision",
-            "in": "query",
-            "name": "revision",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "Filename filter for attachment",
-            "in": "query",
-            "name": "filter",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "Testcase boolean filter field ID",
-            "in": "query",
-            "name": "testCaseFilterFieldId",
-            "schema": {
-              "type": "string"
-            }
+    "/api/projects/{projectId}/testruns/{testRunId}/attachments" : {
+      "get" : {
+        "operationId" : "getTestRunAttachments",
+        "parameters" : [ {
+          "description" : "Project ID",
+          "in" : "path",
+          "name" : "projectId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/TestRunAttachment"
-                  },
-                  "type": "array"
+        }, {
+          "description" : "TestRun ID",
+          "in" : "path",
+          "name" : "testRunId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "description" : "TestRun revision",
+          "in" : "query",
+          "name" : "revision",
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "description" : "Filename filter for attachment",
+          "in" : "query",
+          "name" : "filter",
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "description" : "Testcase boolean filter field ID",
+          "in" : "query",
+          "name" : "testCaseFilterFieldId",
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/TestRunAttachment"
+                  }
                 }
               }
             },
-            "description": "Successfully retrieved list of attachments"
+            "description" : "Successfully retrieved list of attachments"
           }
         },
-        "summary": "Gets list of attachments of specified workitem using optional filter",
-        "tags": [
-          "TestRuns"
-        ]
+        "summary" : "Gets list of attachments of specified workitem using optional filter",
+        "tags" : [ "TestRuns" ]
       }
     },
-    "/api/projects/{projectId}/testruns/{testRunId}/attachments/{attachmentId}": {
-      "get": {
-        "operationId": "getTesRunAttachment",
-        "parameters": [
-          {
-            "description": "Project ID",
-            "in": "path",
-            "name": "projectId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "TestRun ID",
-            "in": "path",
-            "name": "testRunId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "Attachment ID",
-            "in": "path",
-            "name": "attachmentId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "Attachment revision",
-            "in": "query",
-            "name": "revision",
-            "schema": {
-              "type": "string"
-            }
+    "/api/projects/{projectId}/testruns/{testRunId}/attachments/{attachmentId}" : {
+      "get" : {
+        "operationId" : "getTesRunAttachment",
+        "parameters" : [ {
+          "description" : "Project ID",
+          "in" : "path",
+          "name" : "projectId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TestRunAttachment"
+        }, {
+          "description" : "TestRun ID",
+          "in" : "path",
+          "name" : "testRunId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "description" : "Attachment ID",
+          "in" : "path",
+          "name" : "attachmentId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "description" : "Attachment revision",
+          "in" : "query",
+          "name" : "revision",
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TestRunAttachment"
                 }
               }
             },
-            "description": "Successfully retrieved attachment"
+            "description" : "Successfully retrieved attachment"
           }
         },
-        "summary": "Gets attachment of specified workitem",
-        "tags": [
-          "TestRuns"
-        ]
+        "summary" : "Gets attachment of specified workitem",
+        "tags" : [ "TestRuns" ]
       }
     },
-    "/api/projects/{projectId}/testruns/{testRunId}/attachments/{attachmentId}/content": {
-      "get": {
-        "operationId": "getTestRunAttachmentContent",
-        "parameters": [
-          {
-            "description": "Project ID",
-            "in": "path",
-            "name": "projectId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "TestRun ID",
-            "in": "path",
-            "name": "testRunId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "Attachment ID",
-            "in": "path",
-            "name": "attachmentId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "Attachment revision",
-            "in": "query",
-            "name": "revision",
-            "schema": {
-              "type": "string"
-            }
+    "/api/projects/{projectId}/testruns/{testRunId}/attachments/{attachmentId}/content" : {
+      "get" : {
+        "operationId" : "getTestRunAttachmentContent",
+        "parameters" : [ {
+          "description" : "Project ID",
+          "in" : "path",
+          "name" : "projectId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successfully retrieved attachment content"
+        }, {
+          "description" : "TestRun ID",
+          "in" : "path",
+          "name" : "testRunId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "description" : "Attachment ID",
+          "in" : "path",
+          "name" : "attachmentId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "description" : "Attachment revision",
+          "in" : "query",
+          "name" : "revision",
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Successfully retrieved attachment content"
           }
         },
-        "summary": "Gets content of attachment of specified workitem",
-        "tags": [
-          "TestRuns"
-        ]
+        "summary" : "Gets content of attachment of specified workitem",
+        "tags" : [ "TestRuns" ]
       }
     },
-    "/api/readme": {
-      "get": {
-        "operationId": "getDocumentation",
-        "responses": {
-          "default": {
-            "content": {
-              "text/html": {
-                "schema": {
-                  "type": "string"
+    "/api/readme" : {
+      "get" : {
+        "operationId" : "getDocumentation",
+        "responses" : {
+          "default" : {
+            "content" : {
+              "text/html" : {
+                "schema" : {
+                  "type" : "string"
                 }
               }
             },
-            "description": "HTML help article"
+            "description" : "HTML help article"
           }
         },
-        "summary": "Returns the build-generated README help article shown on the About page",
-        "tags": [
-          "Extension Information"
-        ]
+        "summary" : "Returns the build-generated README help article shown on the About page",
+        "tags" : [ "Extension Information" ]
       }
     },
-    "/api/roles": {
-      "get": {
-        "operationId": "getRoles",
-        "parameters": [
-          {
-            "description": "Scope, e.g. project/<projectId>/ (empty for global scope)",
-            "in": "query",
-            "name": "scope",
-            "schema": {
-              "type": "string"
-            }
+    "/api/roles" : {
+      "get" : {
+        "operationId" : "getRoles",
+        "parameters" : [ {
+          "description" : "Scope, e.g. project/<projectId>/ (empty for global scope)",
+          "in" : "query",
+          "name" : "scope",
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RolesInfo"
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RolesInfo"
                 }
               }
             },
-            "description": "Successfully retrieved the available roles"
+            "description" : "Successfully retrieved the available roles"
           }
         },
-        "summary": "Get the global and project roles available in the specified scope",
-        "tags": [
-          "Roles"
-        ]
+        "summary" : "Get the global and project roles available in the specified scope",
+        "tags" : [ "Roles" ]
       }
     },
-    "/api/settings": {
-      "get": {
-        "operationId": "readFeaturesList",
-        "responses": {
-          "default": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "string"
+    "/api/settings" : {
+      "get" : {
+        "operationId" : "readFeaturesList",
+        "responses" : {
+          "default" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "string"
                 }
               }
             },
-            "description": "List of supported features"
+            "description" : "List of supported features"
           }
         },
-        "summary": "Returns the complete list of all supported features",
-        "tags": [
-          "Settings"
-        ]
+        "summary" : "Returns the complete list of all supported features",
+        "tags" : [ "Settings" ]
       }
     },
-    "/api/settings/cover-page/names/{name}/images": {
-      "delete": {
-        "operationId": "deleteImages",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "name",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "scope",
-            "schema": {
-              "default": "",
-              "type": "string"
-            }
+    "/api/settings/cover-page/names/{name}/images" : {
+      "delete" : {
+        "operationId" : "deleteImages",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "responses": {
-          "200": {
-            "description": "Images deleted successfully"
+        }, {
+          "in" : "query",
+          "name" : "scope",
+          "schema" : {
+            "type" : "string",
+            "default" : ""
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Images deleted successfully"
           }
         },
-        "summary": "Deletes images in SVN linked to specified cover page within specified scope (global or certain project)",
-        "tags": [
-          "Settings"
-        ]
+        "summary" : "Deletes images in SVN linked to specified cover page within specified scope (global or certain project)",
+        "tags" : [ "Settings" ]
       }
     },
-    "/api/settings/cover-page/templates": {
-      "get": {
-        "operationId": "getCoverPageTemplateNames",
-        "responses": {
-          "200": {
-            "description": "Template names retrieved successfully"
+    "/api/settings/cover-page/templates" : {
+      "get" : {
+        "operationId" : "getCoverPageTemplateNames",
+        "responses" : {
+          "200" : {
+            "description" : "Template names retrieved successfully"
           }
         },
-        "summary": "Get list of cover page predefined template names",
-        "tags": [
-          "Settings"
-        ]
+        "summary" : "Get list of cover page predefined template names",
+        "tags" : [ "Settings" ]
       }
     },
-    "/api/settings/cover-page/templates/{template}": {
-      "post": {
-        "operationId": "persistCoverPageTemplate",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "template",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "scope",
-            "schema": {
-              "type": "string"
-            }
+    "/api/settings/cover-page/templates/{template}" : {
+      "post" : {
+        "operationId" : "persistCoverPageTemplate",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "template",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "responses": {
-          "200": {
-            "description": "Template persisted successfully"
+        }, {
+          "in" : "query",
+          "name" : "scope",
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Template persisted successfully"
           }
         },
-        "summary": "Persist content of cover page predefined template",
-        "tags": [
-          "Settings"
-        ]
+        "summary" : "Persist content of cover page predefined template",
+        "tags" : [ "Settings" ]
       }
     },
-    "/api/settings/cover-page/templates/{template}/content": {
-      "get": {
-        "operationId": "getCoverPageTemplateContent",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "template",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
+    "/api/settings/cover-page/templates/{template}/content" : {
+      "get" : {
+        "operationId" : "getCoverPageTemplateContent",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "template",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CoverPageModel"
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CoverPageModel"
                 }
               }
             },
-            "description": "Template content retrieved successfully"
+            "description" : "Template content retrieved successfully"
           }
         },
-        "summary": "Returns content of cover page predefined template, to read or compare it; nothing is persisted",
-        "tags": [
-          "Settings"
-        ]
+        "summary" : "Returns content of cover page predefined template, to read or compare it; nothing is persisted",
+        "tags" : [ "Settings" ]
       },
-      "post": {
-        "operationId": "copyCoverPageTemplateContent",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "template",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "scope",
-            "schema": {
-              "default": "",
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "name",
-            "schema": {
-              "type": "string"
-            }
+      "post" : {
+        "operationId" : "copyCoverPageTemplateContent",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "template",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CoverPageModel"
+        }, {
+          "in" : "query",
+          "name" : "scope",
+          "schema" : {
+            "type" : "string",
+            "default" : ""
+          }
+        }, {
+          "in" : "query",
+          "name" : "name",
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CoverPageModel"
                 }
               }
             },
-            "description": "Template content retrieved successfully"
+            "description" : "Template content retrieved successfully"
           }
         },
-        "summary": "Returns content of cover page predefined template to be copied into the specified cover page, with the images of the template persisted for that cover page",
-        "tags": [
-          "Settings"
-        ]
+        "summary" : "Returns content of cover page predefined template to be copied into the specified cover page, with the images of the template persisted for that cover page",
+        "tags" : [ "Settings" ]
       }
     },
-    "/api/settings/localization/names/{name}/download": {
-      "get": {
-        "operationId": "downloadTranslations",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "name",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "language",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "revision",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "scope",
-            "schema": {
-              "type": "string"
-            }
+    "/api/settings/localization/names/{name}/download" : {
+      "get" : {
+        "operationId" : "downloadTranslations",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "responses": {
-          "200": {
-            "description": "Localization file downloaded successfully"
+        }, {
+          "in" : "query",
+          "name" : "language",
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "revision",
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "scope",
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Localization file downloaded successfully"
           }
         },
-        "summary": "Downloads localization values by name of localization settings",
-        "tags": [
-          "Settings"
-        ]
+        "summary" : "Downloads localization values by name of localization settings",
+        "tags" : [ "Settings" ]
       }
     },
-    "/api/settings/localization/upload": {
-      "post": {
-        "operationId": "uploadTranslations",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "language",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "scope",
-            "schema": {
-              "type": "string"
-            }
+    "/api/settings/localization/upload" : {
+      "post" : {
+        "operationId" : "uploadTranslations",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "language",
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "requestBody": {
-          "content": {
-            "multipart/form-data": {
-              "schema": {
-                "properties": {
-                  "file": {
-                    "description": "XLIFF localization file (.xlf)",
-                    "format": "binary",
-                    "type": "string"
+        }, {
+          "in" : "query",
+          "name" : "scope",
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "multipart/form-data" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "file" : {
+                    "type" : "string",
+                    "format" : "binary",
+                    "description" : "XLIFF localization file (.xlf)"
                   }
                 },
-                "required": [
-                  "file"
-                ],
-                "type": "object"
+                "required" : [ "file" ]
               }
             }
           }
         },
-        "responses": {
-          "200": {
-            "description": "Localization file uploaded successfully"
+        "responses" : {
+          "200" : {
+            "description" : "Localization file uploaded successfully"
           }
         },
-        "summary": "Uploads localization values",
-        "tags": [
-          "Settings"
-        ]
+        "summary" : "Uploads localization values",
+        "tags" : [ "Settings" ]
       }
     },
-    "/api/settings/style-package/suitable-names": {
-      "post": {
-        "operationId": "getSuitableStylePackageNames",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "items": {
-                  "$ref": "#/components/schemas/DocIdentifier"
-                },
-                "type": "array"
+    "/api/settings/style-package/suitable-names" : {
+      "post" : {
+        "operationId" : "getSuitableStylePackageNames",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "array",
+                "items" : {
+                  "$ref" : "#/components/schemas/DocIdentifier"
+                }
               }
             }
           },
-          "description": "List of document identifiers",
-          "required": true
+          "description" : "List of document identifiers",
+          "required" : true
         },
-        "responses": {
-          "200": {
-            "description": "Successfully retrieved the list of style package names"
+        "responses" : {
+          "200" : {
+            "description" : "Successfully retrieved the list of style package names"
           }
         },
-        "summary": "Get list of style packages suitable for the specified list of documents (sorted by weight)",
-        "tags": [
-          "Settings"
-        ]
+        "summary" : "Get list of style packages suitable for the specified list of documents (sorted by weight)",
+        "tags" : [ "Settings" ]
       }
     },
-    "/api/settings/style-package/weights": {
-      "get": {
-        "operationId": "getStylePackageWeights",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "scope",
-            "schema": {
-              "type": "string"
-            }
+    "/api/settings/style-package/weights" : {
+      "get" : {
+        "operationId" : "getStylePackageWeights",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "scope",
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successfully retrieved the list of style package names with the weight information"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Successfully retrieved the list of style package names with the weight information"
           }
         },
-        "summary": "Get full list of available style packages for the specific scope with the weight information",
-        "tags": [
-          "Settings"
-        ]
+        "summary" : "Get full list of available style packages for the specific scope with the weight information",
+        "tags" : [ "Settings" ]
       },
-      "post": {
-        "operationId": "updateStylePackageWeights",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "items": {
-                  "$ref": "#/components/schemas/StylePackageWeightInfo"
-                },
-                "type": "array"
+      "post" : {
+        "operationId" : "updateStylePackageWeights",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "array",
+                "items" : {
+                  "$ref" : "#/components/schemas/StylePackageWeightInfo"
+                }
               }
             }
           },
-          "description": "Style packages list with the weight information",
-          "required": true
+          "description" : "Style packages list with the weight information",
+          "required" : true
         },
-        "responses": {
-          "default": {
-            "content": {
-              "*/*": {}
+        "responses" : {
+          "default" : {
+            "content" : {
+              "*/*" : { }
             },
-            "description": "default response"
+            "description" : "default response"
           }
         },
-        "summary": "Update weight information for the provided style packages",
-        "tags": [
-          "Settings"
-        ]
+        "summary" : "Update weight information for the provided style packages",
+        "tags" : [ "Settings" ]
       }
     },
-    "/api/settings/{feature}/default-content": {
-      "get": {
-        "operationId": "getDefaultValues",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "feature",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
+    "/api/settings/{feature}/default-content" : {
+      "get" : {
+        "operationId" : "getDefaultValues",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "feature",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "responses": {
-          "default": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SettingsModel"
+        } ],
+        "responses" : {
+          "default" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SettingsModel"
                 }
               }
             },
-            "description": "Default values"
+            "description" : "Default values"
           }
         },
-        "summary": "Returns default values of specified setting",
-        "tags": [
-          "Settings"
-        ]
+        "summary" : "Returns default values of specified setting",
+        "tags" : [ "Settings" ]
       }
     },
-    "/api/settings/{feature}/names": {
-      "get": {
-        "operationId": "readSettingNames",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "feature",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "scope",
-            "schema": {
-              "default": "",
-              "type": "string"
-            }
+    "/api/settings/{feature}/names" : {
+      "get" : {
+        "operationId" : "readSettingNames",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "feature",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "responses": {
-          "default": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SettingName"
+        }, {
+          "in" : "query",
+          "name" : "scope",
+          "schema" : {
+            "type" : "string",
+            "default" : ""
+          }
+        } ],
+        "responses" : {
+          "default" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SettingName"
                 }
               }
             },
-            "description": "List of setting names"
+            "description" : "List of setting names"
           }
         },
-        "summary": "Returns names of specified setting in specified scope (global or certain project)",
-        "tags": [
-          "Settings"
-        ]
+        "summary" : "Returns names of specified setting in specified scope (global or certain project)",
+        "tags" : [ "Settings" ]
       }
     },
-    "/api/settings/{feature}/names/{name}": {
-      "delete": {
-        "operationId": "deleteSetting",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "feature",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "name",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "scope",
-            "schema": {
-              "default": "",
-              "type": "string"
-            }
+    "/api/settings/{feature}/names/{name}" : {
+      "delete" : {
+        "operationId" : "deleteSetting",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "feature",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "responses": {
-          "204": {
-            "description": "Setting deleted successfully"
+        }, {
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "scope",
+          "schema" : {
+            "type" : "string",
+            "default" : ""
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "Setting deleted successfully"
           }
         },
-        "summary": "Deletes specified setting by id and scope (global or certain project)",
-        "tags": [
-          "Settings"
-        ]
+        "summary" : "Deletes specified setting by id and scope (global or certain project)",
+        "tags" : [ "Settings" ]
       },
-      "post": {
-        "operationId": "renameSetting",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "feature",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "name",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "scope",
-            "schema": {
-              "default": "",
-              "type": "string"
-            }
+      "post" : {
+        "operationId" : "renameSetting",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "feature",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "string"
+        }, {
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "scope",
+          "schema" : {
+            "type" : "string",
+            "default" : ""
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "string"
               }
             }
           }
         },
-        "responses": {
-          "204": {
-            "description": "Setting name updated successfully"
+        "responses" : {
+          "204" : {
+            "description" : "Setting name updated successfully"
           }
         },
-        "summary": "Updates name of specified named setting in specified scope (global or certain project)",
-        "tags": [
-          "Settings"
-        ]
+        "summary" : "Updates name of specified named setting in specified scope (global or certain project)",
+        "tags" : [ "Settings" ]
       }
     },
-    "/api/settings/{feature}/names/{name}/content": {
-      "get": {
-        "operationId": "readSetting",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "feature",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "name",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "scope",
-            "schema": {
-              "default": "",
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "revision",
-            "schema": {
-              "type": "string"
-            }
+    "/api/settings/{feature}/names/{name}/content" : {
+      "get" : {
+        "operationId" : "readSetting",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "feature",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
           }
-        ],
-        "responses": {
-          "default": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SettingsModel"
+        }, {
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "scope",
+          "schema" : {
+            "type" : "string",
+            "default" : ""
+          }
+        }, {
+          "in" : "query",
+          "name" : "revision",
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "default" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SettingsModel"
                 }
               }
             },
-            "description": "Setting content"
+            "description" : "Setting content"
           }
         },
-        "summary": "Returns values (content) of specified setting by its id, scope (global or certain project) and revision",
-        "tags": [
-          "Settings"
-        ]
+        "summary" : "Returns values (content) of specified setting by its id, scope (global or certain project) and revision",
+        "tags" : [ "Settings" ]
       },
-      "put": {
-        "operationId": "saveSetting",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "feature",
-            "required": true,
-            "schema": {
-              "type": "string"
+      "put" : {
+        "operationId" : "saveSetting",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "feature",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "scope",
+          "schema" : {
+            "type" : "string",
+            "default" : ""
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "type" : "string"
+              }
             }
+          }
+        },
+        "responses" : {
+          "204" : {
+            "description" : "Setting created/updated successfully"
+          }
+        },
+        "summary" : "Creates or updates named setting in specified scope (global or certain project). Creation scenario will use default setting value if no body specified in the request.",
+        "tags" : [ "Settings" ]
+      }
+    },
+    "/api/settings/{feature}/names/{name}/revisions" : {
+      "get" : {
+        "operationId" : "readRevisionsList",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "feature",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "path",
+          "name" : "name",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "scope",
+          "schema" : {
+            "type" : "string",
+            "default" : ""
+          }
+        } ],
+        "responses" : {
+          "default" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Revision"
+                }
+              }
+            },
+            "description" : "List of revisions"
+          }
+        },
+        "summary" : "Returns revisions history of specified setting with specified id and in specified scope (global or certain project)",
+        "tags" : [ "Settings" ]
+      }
+    },
+    "/api/user-guide" : {
+      "get" : {
+        "operationId" : "getUserGuide",
+        "responses" : {
+          "default" : {
+            "content" : {
+              "text/html" : {
+                "schema" : {
+                  "type" : "string"
+                }
+              }
+            },
+            "description" : "HTML help article"
+          }
+        },
+        "summary" : "Returns the build-generated USER_GUIDE help article shown on the User Guide page",
+        "tags" : [ "Extension Information" ]
+      }
+    },
+    "/api/validate" : {
+      "post" : {
+        "operationId" : "validatePdfWidth",
+        "parameters" : [ {
+          "description" : "Limit of 'invalid' pages in response",
+          "in" : "query",
+          "name" : "max-results",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ExportParams"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/WidthValidationResult"
+                }
+              }
+            },
+            "description" : "Validation result"
+          }
+        },
+        "summary" : "Validates if requested Polarion's document been converted to PDF doesn't contain pages which content exceeds page's width",
+        "tags" : [ "PDF Processing" ]
+      }
+    },
+    "/api/version" : {
+      "get" : {
+        "operationId" : "getVersion",
+        "responses" : {
+          "default" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Version"
+                }
+              }
+            },
+            "description" : "Version information"
+          }
+        },
+        "summary" : "Returns version of Polarion's extension",
+        "tags" : [ "Extension Information" ]
+      }
+    },
+    "/api/webhooks/status" : {
+      "get" : {
+        "operationId" : "getWebhooksStatus",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/WebhooksStatus"
+                }
+              }
+            },
+            "description" : "Webhooks status"
+          }
+        },
+        "summary" : "Gets webhooks status - if they are enabled or not",
+        "tags" : [ "Utility resources" ]
+      }
+    },
+    "/api/widgets/bulk-export/items" : {
+      "post" : {
+        "description" : "Executes the data set the widget resolved when it was rendered. The descriptor must carry the signature the renderer issued for it, otherwise the request is rejected.",
+        "operationId" : "getItems",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BulkExportItemsRequest"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BulkExportItems"
+                }
+              }
+            },
+            "description" : "Successfully retrieved the rows of the widget"
           },
-          {
-            "in": "path",
-            "name": "name",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "scope",
-            "schema": {
-              "default": "",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "string"
-              }
-            }
+          "400" : {
+            "description" : "The descriptor is missing, malformed or not signed by this server"
           }
         },
-        "responses": {
-          "204": {
-            "description": "Setting created/updated successfully"
-          }
-        },
-        "summary": "Creates or updates named setting in specified scope (global or certain project). Creation scenario will use default setting value if no body specified in the request.",
-        "tags": [
-          "Settings"
-        ]
-      }
-    },
-    "/api/settings/{feature}/names/{name}/revisions": {
-      "get": {
-        "operationId": "readRevisionsList",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "feature",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "name",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "scope",
-            "schema": {
-              "default": "",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "default": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Revision"
-                }
-              }
-            },
-            "description": "List of revisions"
-          }
-        },
-        "summary": "Returns revisions history of specified setting with specified id and in specified scope (global or certain project)",
-        "tags": [
-          "Settings"
-        ]
-      }
-    },
-    "/api/user-guide": {
-      "get": {
-        "operationId": "getUserGuide",
-        "responses": {
-          "default": {
-            "content": {
-              "text/html": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            },
-            "description": "HTML help article"
-          }
-        },
-        "summary": "Returns the build-generated USER_GUIDE help article shown on the User Guide page",
-        "tags": [
-          "Extension Information"
-        ]
-      }
-    },
-    "/api/validate": {
-      "post": {
-        "operationId": "validatePdfWidth",
-        "parameters": [
-          {
-            "description": "Limit of 'invalid' pages in response",
-            "in": "query",
-            "name": "max-results",
-            "required": true,
-            "schema": {
-              "format": "int32",
-              "type": "integer"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ExportParams"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/WidthValidationResult"
-                }
-              }
-            },
-            "description": "Validation result"
-          }
-        },
-        "summary": "Validates if requested Polarion's document been converted to PDF doesn't contain pages which content exceeds page's width",
-        "tags": [
-          "PDF Processing"
-        ]
-      }
-    },
-    "/api/version": {
-      "get": {
-        "operationId": "getVersion",
-        "responses": {
-          "default": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Version"
-                }
-              }
-            },
-            "description": "Version information"
-          }
-        },
-        "summary": "Returns version of Polarion's extension",
-        "tags": [
-          "Extension Information"
-        ]
-      }
-    },
-    "/api/webhooks/status": {
-      "get": {
-        "operationId": "getWebhooksStatus",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/WebhooksStatus"
-                }
-              }
-            },
-            "description": "Webhooks status"
-          }
-        },
-        "summary": "Gets webhooks status - if they are enabled or not",
-        "tags": [
-          "Utility resources"
-        ]
-      }
-    },
-    "/api/widgets/bulk-export/items": {
-      "post": {
-        "description": "Executes the data set the widget resolved when it was rendered. The descriptor must carry the signature the renderer issued for it, otherwise the request is rejected.",
-        "operationId": "getItems",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/BulkExportItemsRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/BulkExportItems"
-                }
-              }
-            },
-            "description": "Successfully retrieved the rows of the widget"
-          },
-          "400": {
-            "description": "The descriptor is missing, malformed or not signed by this server"
-          }
-        },
-        "summary": "Get the rows of a bulk export widget",
-        "tags": [
-          "Widgets"
-        ]
+        "summary" : "Get the rows of a bulk export widget",
+        "tags" : [ "Widgets" ]
       }
     }
   },
-  "components": {
-    "schemas": {
-      "BulkExportColumn": {
-        "description": "A column of the bulk export widget's table",
-        "properties": {
-          "id": {
-            "description": "Id of the rendered field",
-            "example": "status",
-            "type": "string"
+  "components" : {
+    "schemas" : {
+      "BulkExportColumn" : {
+        "type" : "object",
+        "description" : "A column of the bulk export widget's table",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "description" : "Id of the rendered field",
+            "example" : "status"
           },
-          "label": {
-            "description": "Label shown in the table header, resolved when the widget was rendered",
-            "example": "Status",
-            "type": "string"
+          "label" : {
+            "type" : "string",
+            "description" : "Label shown in the table header, resolved when the widget was rendered",
+            "example" : "Status"
           }
-        },
-        "type": "object"
+        }
       },
-      "BulkExportItem": {
-        "description": "One row of the bulk export widget's table",
-        "properties": {
-          "cells": {
-            "description": "The item's cells, rendered by Polarion in the order of the widget's columns",
-            "items": {
-              "description": "The item's cells, rendered by Polarion in the order of the widget's columns",
-              "type": "string"
+      "BulkExportItem" : {
+        "type" : "object",
+        "description" : "One row of the bulk export widget's table",
+        "properties" : {
+          "cells" : {
+            "type" : "array",
+            "description" : "The item's cells, rendered by Polarion in the order of the widget's columns",
+            "items" : {
+              "type" : "string",
+              "description" : "The item's cells, rendered by Polarion in the order of the widget's columns"
+            }
+          },
+          "id" : {
+            "type" : "string",
+            "description" : "Id of the item",
+            "example" : "build_quick-20170211-141155"
+          },
+          "message" : {
+            "type" : "string",
+            "description" : "Why the row is not readable, localized",
+            "example" : "You do not have permission to read this item"
+          },
+          "name" : {
+            "type" : "string",
+            "description" : "Name of the item, for baseline collections"
+          },
+          "projectId" : {
+            "type" : "string",
+            "description" : "Id of the project the item belongs to",
+            "example" : "elibrary"
+          },
+          "readable" : {
+            "type" : "boolean",
+            "description" : "Whether the current user may read the item. An unreadable row shows only its message"
+          },
+          "spaceId" : {
+            "type" : "string",
+            "description" : "Id of the space the item belongs to, for documents and pages"
+          },
+          "type" : {
+            "type" : "string",
+            "description" : "Name of the item's Polarion prototype",
+            "example" : "TestRun"
+          }
+        }
+      },
+      "BulkExportItems" : {
+        "type" : "object",
+        "description" : "The table content of a bulk export widget",
+        "properties" : {
+          "columns" : {
+            "type" : "array",
+            "description" : "Columns to render, in order",
+            "items" : {
+              "$ref" : "#/components/schemas/BulkExportColumn"
+            }
+          },
+          "countMessage" : {
+            "type" : "string",
+            "description" : "The footer message, localized",
+            "example" : "9 items found"
+          },
+          "items" : {
+            "type" : "array",
+            "description" : "The rows, already limited to the widget's top value",
+            "items" : {
+              "$ref" : "#/components/schemas/BulkExportItem"
+            }
+          },
+          "openInTableUrl" : {
+            "type" : "string",
+            "description" : "Link opening the query in Polarion's table view, null when the prototype has no such view"
+          },
+          "query" : {
+            "type" : "string",
+            "description" : "The query to show behind the footer's info icon"
+          },
+          "totalCount" : {
+            "type" : "integer",
+            "format" : "int32",
+            "description" : "How many items the query found, which may exceed the number of rows",
+            "example" : 9
+          }
+        }
+      },
+      "BulkExportItemsRequest" : {
+        "type" : "object",
+        "description" : "A signed request for the rows of a bulk export widget",
+        "properties" : {
+          "descriptor" : {
+            "type" : "string",
+            "description" : "Base64url encoded descriptor, as emitted by the widget renderer"
+          },
+          "signature" : {
+            "type" : "string",
+            "description" : "Signature of the descriptor, as emitted by the widget renderer"
+          }
+        }
+      },
+      "BulkProcessingServiceStatus" : {
+        "type" : "object",
+        "properties" : {
+          "available" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "ConfigurationPropertiesModel" : {
+        "type" : "object",
+        "description" : "Extension configuration properties shown on the About page",
+        "properties" : {
+          "obsoleteProperties" : {
+            "type" : "array",
+            "description" : "Obsolete or non-valid configuration properties (only key and value are set), sorted by key",
+            "items" : {
+              "$ref" : "#/components/schemas/ConfigurationPropertyModel"
+            }
+          },
+          "properties" : {
+            "type" : "array",
+            "description" : "Active configuration properties, sorted by key",
+            "items" : {
+              "$ref" : "#/components/schemas/ConfigurationPropertyModel"
+            }
+          }
+        }
+      },
+      "ConfigurationPropertyModel" : {
+        "type" : "object",
+        "description" : "A single extension configuration property as shown on the About page",
+        "properties" : {
+          "defaultValue" : {
+            "type" : "string",
+            "description" : "Default value of the property, if any"
+          },
+          "description" : {
+            "type" : "string",
+            "description" : "Human readable description of the property, if any"
+          },
+          "key" : {
+            "type" : "string",
+            "description" : "Property key"
+          },
+          "value" : {
+            "type" : "string",
+            "description" : "Current value of the property"
+          }
+        }
+      },
+      "ConfigurationStatus" : {
+        "type" : "object",
+        "properties" : {
+          "details" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "OK", "WARNING", "ERROR" ]
+          }
+        }
+      },
+      "Context" : {
+        "type" : "object",
+        "description" : "Represents the context for building URLs related to Polarion services",
+        "properties" : {
+          "baseUrl" : {
+            "type" : "string",
+            "description" : "Returns the base URL constructed with the extension context"
+          },
+          "extensionContext" : {
+            "type" : "string",
+            "description" : "The extension context used as a base for URL construction"
+          },
+          "restUrl" : {
+            "type" : "string",
+            "description" : "Returns the REST API URL constructed with the extension context"
+          },
+          "swaggerUiUrl" : {
+            "type" : "string",
+            "description" : "Returns the Swagger UI URL for the REST API"
+          }
+        }
+      },
+      "CoverPageModel" : {
+        "type" : "object",
+        "properties" : {
+          "bundleTimestamp" : {
+            "type" : "string",
+            "description" : "The bundle timestamp of the setting"
+          },
+          "defaultChanged" : {
+            "type" : "boolean",
+            "readOnly" : true
+          },
+          "defaultHash" : {
+            "type" : "string"
+          },
+          "defaultSource" : {
+            "type" : "string"
+          },
+          "templateCss" : {
+            "type" : "string"
+          },
+          "templateHtml" : {
+            "type" : "string"
+          },
+          "useCustomValues" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "DocIdentifier" : {
+        "type" : "object",
+        "description" : "Unique document identifier data",
+        "properties" : {
+          "documentName" : {
+            "type" : "string",
+            "description" : "Document name"
+          },
+          "projectId" : {
+            "type" : "string",
+            "description" : "Project ID"
+          },
+          "spaceId" : {
+            "type" : "string",
+            "description" : "Space ID"
+          }
+        }
+      },
+      "DocumentCollectionEntry" : {
+        "type" : "object",
+        "description" : "Details about document from collection",
+        "properties" : {
+          "documentName" : {
+            "type" : "string",
+            "description" : "The name of the document"
+          },
+          "documentType" : {
+            "type" : "string",
+            "description" : "Type of the document",
+            "enum" : [ "BASELINE_COLLECTION", "LIVE_DOC", "LIVE_REPORT", "TEST_RUN", "WIKI_PAGE" ]
+          },
+          "fileName" : {
+            "type" : "string",
+            "description" : "Target file name of exported document"
+          },
+          "projectId" : {
+            "type" : "string",
+            "description" : "The unique identifier for the project",
+            "example" : "elibrary"
+          },
+          "revision" : {
+            "type" : "string",
+            "description" : "The revision of the document"
+          },
+          "spaceId" : {
+            "type" : "string",
+            "description" : "The unique identifier of the space within the project"
+          }
+        }
+      },
+      "ExportParams" : {
+        "type" : "object",
+        "properties" : {
+          "attachmentsFilter" : {
+            "type" : "string",
+            "description" : "Filter for attachments to be downloaded, example: '*.pdf'"
+          },
+          "autoSelectStylePackage" : {
+            "type" : "boolean",
+            "description" : "Indicator that most parameters from this object should be ignored, best suitable style package should be found and properties from it should be taken instead"
+          },
+          "baselineRevision" : {
+            "type" : "string",
+            "description" : "The specific revision of the provided baseline"
+          },
+          "chapters" : {
+            "type" : "array",
+            "description" : "Specific higher level chapters",
+            "items" : {
+              "type" : "string",
+              "description" : "Specific higher level chapters"
+            }
+          },
+          "coverPage" : {
+            "type" : "string",
+            "description" : "Cover page settings name"
+          },
+          "css" : {
+            "type" : "string",
+            "description" : "CSS settings name"
+          },
+          "cutEmptyChapters" : {
+            "type" : "boolean",
+            "description" : "Empty chapters should be removed from the document"
+          },
+          "cutEmptyWIAttributes" : {
+            "type" : "boolean",
+            "default" : true,
+            "description" : "Empty work item attributes should be removed from the document"
+          },
+          "cutLocalUrls" : {
+            "type" : "boolean",
+            "description" : "Local Polarion URLs should be removed from the document"
+          },
+          "documentType" : {
+            "type" : "string",
+            "description" : "Type of the document",
+            "enum" : [ "BASELINE_COLLECTION", "LIVE_DOC", "LIVE_REPORT", "TEST_RUN", "WIKI_PAGE" ],
+            "example" : "LIVE_DOC"
+          },
+          "embedAttachments" : {
+            "type" : "boolean",
+            "description" : "If attachments should be embedded into PDF"
+          },
+          "fileName" : {
+            "type" : "string",
+            "description" : "Target file name of exported document"
+          },
+          "firstPageHeaderFooter" : {
+            "type" : "string",
+            "description" : "Header/Footer settings name of the first page. Not set, the first page has the header and footer of the other pages"
+          },
+          "fitToPage" : {
+            "type" : "boolean",
+            "default" : true,
+            "description" : "Content should be scaled to fit the page"
+          },
+          "followHTMLPresentationalHints" : {
+            "type" : "boolean",
+            "default" : true,
+            "description" : "HTML presentational hints should be followed"
+          },
+          "fullFonts" : {
+            "type" : "boolean",
+            "default" : false,
+            "description" : "Embed full fonts instead of subsetting. When true, fonts are embedded completely without optimization, which gives full glyph coverage and keeps the resulting PDF easier to edit downstream, at the cost of a larger file. This is not a robustness switch: subsetting already keeps a font whole when it cannot be applied, while skipping it can itself fail on a damaged font."
+          },
+          "headerFooter" : {
+            "type" : "string",
+            "description" : "Header/Footer settings name"
+          },
+          "headersColor" : {
+            "type" : "string",
+            "description" : "Color to be used for headers in the document. By default dark blue color (Polarion's default)"
+          },
+          "imageDensity" : {
+            "type" : "string",
+            "description" : "Quality of PNG images converted from SVG",
+            "enum" : [ "DPI_96", "DPI_192", "DPI_300", "DPI_600" ]
+          },
+          "includeUnreferencedComments" : {
+            "type" : "boolean",
+            "description" : "Include unreferenced comments"
+          },
+          "internalContent" : {
+            "type" : "string",
+            "description" : "Internal content"
+          },
+          "language" : {
+            "type" : "string",
+            "description" : "Language in the exported document"
+          },
+          "languageCustomField" : {
+            "type" : "string",
+            "description" : "ID of the LiveDoc custom field holding the document language as an ISO 639-1 code (e.g. 'docLanguage'). The field may be a text field or an enumeration; for an enumeration the option's ID is used, so option IDs must be ISO 639-1 codes. Leave empty to disable language injection"
+          },
+          "linkRoleDirection" : {
+            "type" : "string",
+            "description" : "Direction of linked workitem roles resolution",
+            "enum" : [ "BOTH", "DIRECT", "REVERSE" ]
+          },
+          "linkedWorkitemRoles" : {
+            "type" : "array",
+            "description" : "Specific Workitem roles",
+            "example" : [ "has parent", "depends on" ],
+            "items" : {
+              "type" : "string",
+              "description" : "Specific Workitem roles",
+              "example" : "[\"has parent\",\"depends on\"]"
+            }
+          },
+          "localization" : {
+            "type" : "string",
+            "description" : "Localization settings name"
+          },
+          "locationPath" : {
+            "type" : "string",
+            "description" : "Document path for export",
+            "example" : "Specification/Product Specification"
+          },
+          "markReferencedWorkitems" : {
+            "type" : "boolean",
+            "description" : "Referenced work items should be marked in the document"
+          },
+          "metadataFields" : {
+            "type" : "array",
+            "description" : "CSV list of document field names or wildcard patterns to be exported as HTML meta (LiveDoc only)",
+            "items" : {
+              "type" : "string",
+              "description" : "CSV list of document field names or wildcard patterns to be exported as HTML meta (LiveDoc only)"
+            }
+          },
+          "numberedListStyles" : {
+            "type" : "string",
+            "description" : "SCC styles to be applied to numbered lists in the document"
+          },
+          "orientation" : {
+            "type" : "string",
+            "default" : "PORTRAIT",
+            "description" : "Orientation of the output document",
+            "enum" : [ "PORTRAIT", "LANDSCAPE" ]
+          },
+          "paperSize" : {
+            "type" : "string",
+            "default" : "A4",
+            "description" : "Standard paper sizes",
+            "enum" : [ "A5", "A4", "A3", "B5", "B4", "JIS_B5", "JIS_B4", "LETTER", "LEGAL", "LEDGER" ]
+          },
+          "pdfVariant" : {
+            "type" : "string",
+            "default" : "PDF_A_2B",
+            "description" : "PDF variants",
+            "enum" : [ "PDF_A_1A", "PDF_A_1B", "PDF_A_2A", "PDF_A_2B", "PDF_A_2U", "PDF_A_3A", "PDF_A_3B", "PDF_A_3U", "PDF_A_4E", "PDF_A_4F", "PDF_A_4U", "PDF_UA_1", "PDF_UA_2" ]
+          },
+          "projectId" : {
+            "type" : "string",
+            "description" : "The unique identifier for the project",
+            "example" : "elibrary"
+          },
+          "renderComments" : {
+            "type" : "string",
+            "description" : "Which comments should be rendered in the exported document",
+            "enum" : [ "OPEN", "ALL" ]
+          },
+          "renderNativeComments" : {
+            "type" : "boolean",
+            "description" : "Render native comments"
+          },
+          "revision" : {
+            "type" : "string",
+            "description" : "The specific revision of the document"
+          },
+          "testcaseFieldId" : {
+            "type" : "string",
+            "description" : "A boolean testcase field ID. Attachments will be downloaded only from the testcases which have True value in the provided field. Leaving field empty will process all testcases."
+          },
+          "urlQueryParameters" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string",
+              "description" : "Map of attributes extracted from the URL"
             },
-            "type": "array"
+            "description" : "Map of attributes extracted from the URL"
           },
-          "id": {
-            "description": "Id of the item",
-            "example": "build_quick-20170211-141155",
-            "type": "string"
+          "watermark" : {
+            "type" : "boolean",
+            "description" : "Watermark content to be applied to the document"
           },
-          "message": {
-            "description": "Why the row is not readable, localized",
-            "example": "You do not have permission to read this item",
-            "type": "string"
+          "webhooks" : {
+            "type" : "string",
+            "description" : "Webhooks settings name"
           },
-          "name": {
-            "description": "Name of the item, for baseline collections",
-            "type": "string"
-          },
-          "projectId": {
-            "description": "Id of the project the item belongs to",
-            "example": "elibrary",
-            "type": "string"
-          },
-          "readable": {
-            "description": "Whether the current user may read the item. An unreadable row shows only its message",
-            "type": "boolean"
-          },
-          "spaceId": {
-            "description": "Id of the space the item belongs to, for documents and pages",
-            "type": "string"
-          },
-          "type": {
-            "description": "Name of the item's Polarion prototype",
-            "example": "TestRun",
-            "type": "string"
+          "widgetId" : {
+            "type" : "string",
+            "description" : "A Live Report only: the ID of the one widget to export, under the title of the report, instead of the whole report. It is the ID of the widget's element on the page, the one with the class polarion-rp-widget-part, for example 'polarion_client1'."
           }
-        },
-        "type": "object"
+        }
       },
-      "BulkExportItems": {
-        "description": "The table content of a bulk export widget",
-        "properties": {
-          "columns": {
-            "description": "Columns to render, in order",
-            "items": {
-              "$ref": "#/components/schemas/BulkExportColumn"
-            },
-            "type": "array"
+      "JobDetails" : {
+        "type" : "object",
+        "description" : "Details of an asynchronous job: its status, its progress and the error message if it failed",
+        "properties" : {
+          "errorMessage" : {
+            "type" : "string",
+            "description" : "Error message if the job failed or was cancelled"
           },
-          "countMessage": {
-            "description": "The footer message, localized",
-            "example": "9 items found",
-            "type": "string"
+          "progressMessage" : {
+            "type" : "string",
+            "description" : "What the job is doing right now, as long as it is running"
           },
-          "items": {
-            "description": "The rows, already limited to the widget's top value",
-            "items": {
-              "$ref": "#/components/schemas/BulkExportItem"
-            },
-            "type": "array"
-          },
-          "openInTableUrl": {
-            "description": "Link opening the query in Polarion's table view, null when the prototype has no such view",
-            "type": "string"
-          },
-          "query": {
-            "description": "The query to show behind the footer's info icon",
-            "type": "string"
-          },
-          "totalCount": {
-            "description": "How many items the query found, which may exceed the number of rows",
-            "example": 9,
-            "format": "int32",
-            "type": "integer"
+          "status" : {
+            "type" : "string",
+            "description" : "Status of an asynchronous job",
+            "enum" : [ "IN_PROGRESS", "SUCCESSFULLY_FINISHED", "FAILED", "CANCELLED" ],
+            "example" : "IN_PROGRESS"
           }
-        },
-        "type": "object"
+        }
       },
-      "BulkExportItemsRequest": {
-        "description": "A signed request for the rows of a bulk export widget",
-        "properties": {
-          "descriptor": {
-            "description": "Base64url encoded descriptor, as emitted by the widget renderer",
-            "type": "string"
+      "PageInfo" : {
+        "type" : "object",
+        "description" : "Information about a specific page that failed validation, including its number and content.",
+        "properties" : {
+          "content" : {
+            "type" : "string",
+            "description" : "The encoded content of the page that failed validation"
           },
-          "signature": {
-            "description": "Signature of the descriptor, as emitted by the widget renderer",
-            "type": "string"
+          "number" : {
+            "type" : "integer",
+            "format" : "int32",
+            "description" : "The number of the page that failed validation"
           }
-        },
-        "type": "object"
+        }
       },
-      "BulkProcessingServiceStatus": {
-        "properties": {
-          "available": {
-            "type": "boolean"
+      "Revision" : {
+        "type" : "object",
+        "description" : "Revision details",
+        "properties" : {
+          "author" : {
+            "type" : "string",
+            "description" : "The author of the revision"
+          },
+          "baseline" : {
+            "type" : "string",
+            "description" : "The baseline of the revision"
+          },
+          "date" : {
+            "type" : "string",
+            "description" : "The date of the revision"
+          },
+          "description" : {
+            "type" : "string",
+            "description" : "The description of the revision"
+          },
+          "name" : {
+            "type" : "string",
+            "description" : "The name of the revision"
           }
-        },
-        "type": "object"
+        }
       },
-      "ConfigurationPropertiesModel": {
-        "description": "Extension configuration properties shown on the About page",
-        "properties": {
-          "obsoleteProperties": {
-            "description": "Obsolete or non-valid configuration properties (only key and value are set), sorted by key",
-            "items": {
-              "$ref": "#/components/schemas/ConfigurationPropertyModel"
-            },
-            "type": "array"
+      "RolesInfo" : {
+        "type" : "object",
+        "description" : "Roles available to grant in a given scope",
+        "properties" : {
+          "globalRoles" : {
+            "type" : "array",
+            "description" : "Roles defined for the whole repository",
+            "items" : {
+              "type" : "string",
+              "description" : "Roles defined for the whole repository"
+            }
           },
-          "properties": {
-            "description": "Active configuration properties, sorted by key",
-            "items": {
-              "$ref": "#/components/schemas/ConfigurationPropertyModel"
-            },
-            "type": "array"
+          "projectRoles" : {
+            "type" : "array",
+            "description" : "Roles defined for the project of the scope; empty in global scope",
+            "items" : {
+              "type" : "string",
+              "description" : "Roles defined for the project of the scope; empty in global scope"
+            }
           }
         },
-        "type": "object"
+        "required" : [ "globalRoles", "projectRoles" ]
       },
-      "ConfigurationPropertyModel": {
-        "description": "A single extension configuration property as shown on the About page",
-        "properties": {
-          "defaultValue": {
-            "description": "Default value of the property, if any",
-            "type": "string"
+      "SettingName" : {
+        "type" : "object",
+        "properties" : {
+          "name" : {
+            "type" : "string",
+            "description" : "The name of the setting"
           },
-          "description": {
-            "description": "Human readable description of the property, if any",
-            "type": "string"
-          },
-          "key": {
-            "description": "Property key",
-            "type": "string"
-          },
-          "value": {
-            "description": "Current value of the property",
-            "type": "string"
+          "scope" : {
+            "type" : "string",
+            "description" : "The scope of the setting"
           }
-        },
-        "type": "object"
+        }
       },
-      "ConfigurationStatus": {
-        "properties": {
-          "details": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "status": {
-            "enum": [
-              "OK",
-              "WARNING",
-              "ERROR"
-            ],
-            "type": "string"
+      "SettingsModel" : {
+        "type" : "object",
+        "description" : "Settings model",
+        "properties" : {
+          "bundleTimestamp" : {
+            "type" : "string",
+            "description" : "The bundle timestamp of the setting"
           }
-        },
-        "type": "object"
+        }
       },
-      "Context": {
-        "description": "Represents the context for building URLs related to Polarion services",
-        "properties": {
-          "baseUrl": {
-            "description": "Returns the base URL constructed with the extension context",
-            "type": "string"
+      "StylePackageWeightInfo" : {
+        "type" : "object",
+        "properties" : {
+          "name" : {
+            "type" : "string",
+            "description" : "The name of the setting"
           },
-          "extensionContext": {
-            "description": "The extension context used as a base for URL construction",
-            "type": "string"
+          "scope" : {
+            "type" : "string",
+            "description" : "The scope of the setting"
           },
-          "restUrl": {
-            "description": "Returns the REST API URL constructed with the extension context",
-            "type": "string"
-          },
-          "swaggerUiUrl": {
-            "description": "Returns the Swagger UI URL for the REST API",
-            "type": "string"
+          "weight" : {
+            "type" : "number",
+            "format" : "float",
+            "description" : "The weight of the setting"
           }
-        },
-        "type": "object"
+        }
       },
-      "CoverPageModel": {
-        "properties": {
-          "bundleTimestamp": {
-            "description": "The bundle timestamp of the setting",
-            "type": "string"
+      "TestRunAttachment" : {
+        "type" : "object",
+        "properties" : {
+          "fileName" : {
+            "type" : "string"
           },
-          "defaultChanged": {
-            "readOnly": true,
-            "type": "boolean"
+          "id" : {
+            "type" : "string"
           },
-          "defaultHash": {
-            "type": "string"
-          },
-          "defaultSource": {
-            "type": "string"
-          },
-          "templateCss": {
-            "type": "string"
-          },
-          "templateHtml": {
-            "type": "string"
-          },
-          "useCustomValues": {
-            "type": "boolean"
+          "revision" : {
+            "type" : "string"
           }
-        },
-        "type": "object"
+        }
       },
-      "DocIdentifier": {
-        "description": "Unique document identifier data",
-        "properties": {
-          "documentName": {
-            "description": "Document name",
-            "type": "string"
+      "Version" : {
+        "type" : "object",
+        "description" : "Details about the software version",
+        "properties" : {
+          "automaticModuleName" : {
+            "type" : "string",
+            "description" : "The automatic module name"
           },
-          "projectId": {
-            "description": "Project ID",
-            "type": "string"
+          "bundleBuildTimestamp" : {
+            "type" : "string",
+            "description" : "The build timestamp of the bundle"
           },
-          "spaceId": {
-            "description": "Space ID",
-            "type": "string"
+          "bundleName" : {
+            "type" : "string",
+            "description" : "The name of the bundle"
+          },
+          "bundleVendor" : {
+            "type" : "string",
+            "description" : "The vendor of the bundle"
+          },
+          "bundleVersion" : {
+            "type" : "string",
+            "description" : "The version of the bundle"
+          },
+          "projectURL" : {
+            "type" : "string",
+            "description" : "The project URL"
+          },
+          "supportEmail" : {
+            "type" : "string",
+            "description" : "Support email for the bundle"
           }
-        },
-        "type": "object"
+        }
       },
-      "DocumentCollectionEntry": {
-        "description": "Details about document from collection",
-        "properties": {
-          "documentName": {
-            "description": "The name of the document",
-            "type": "string"
-          },
-          "documentType": {
-            "description": "Type of the document",
-            "enum": [
-              "BASELINE_COLLECTION",
-              "LIVE_DOC",
-              "LIVE_REPORT",
-              "TEST_RUN",
-              "WIKI_PAGE"
-            ],
-            "type": "string"
-          },
-          "fileName": {
-            "description": "Target file name of exported document",
-            "type": "string"
-          },
-          "projectId": {
-            "description": "The unique identifier for the project",
-            "example": "elibrary",
-            "type": "string"
-          },
-          "revision": {
-            "description": "The revision of the document",
-            "type": "string"
-          },
-          "spaceId": {
-            "description": "The unique identifier of the space within the project",
-            "type": "string"
+      "WebhooksStatus" : {
+        "type" : "object",
+        "properties" : {
+          "enabled" : {
+            "type" : "boolean"
           }
-        },
-        "type": "object"
+        }
       },
-      "ExportParams": {
-        "properties": {
-          "attachmentsFilter": {
-            "description": "Filter for attachments to be downloaded, example: '*.pdf'",
-            "type": "string"
+      "WidthValidationResult" : {
+        "type" : "object",
+        "description" : "Result of the width validation process",
+        "properties" : {
+          "invalidPages" : {
+            "$ref" : "#/components/schemas/PageInfo"
           },
-          "autoSelectStylePackage": {
-            "description": "Indicator that most parameters from this object should be ignored, best suitable style package should be found and properties from it should be taken instead",
-            "type": "boolean"
-          },
-          "baselineRevision": {
-            "description": "The specific revision of the provided baseline",
-            "type": "string"
-          },
-          "chapters": {
-            "description": "Specific higher level chapters",
-            "items": {
-              "description": "Specific higher level chapters",
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "coverPage": {
-            "description": "Cover page settings name",
-            "type": "string"
-          },
-          "css": {
-            "description": "CSS settings name",
-            "type": "string"
-          },
-          "cutEmptyChapters": {
-            "description": "Empty chapters should be removed from the document",
-            "type": "boolean"
-          },
-          "cutEmptyWIAttributes": {
-            "default": true,
-            "description": "Empty work item attributes should be removed from the document",
-            "type": "boolean"
-          },
-          "cutLocalUrls": {
-            "description": "Local Polarion URLs should be removed from the document",
-            "type": "boolean"
-          },
-          "documentType": {
-            "description": "Type of the document",
-            "enum": [
-              "BASELINE_COLLECTION",
-              "LIVE_DOC",
-              "LIVE_REPORT",
-              "TEST_RUN",
-              "WIKI_PAGE"
-            ],
-            "example": "LIVE_DOC",
-            "type": "string"
-          },
-          "embedAttachments": {
-            "description": "If attachments should be embedded into PDF",
-            "type": "boolean"
-          },
-          "fileName": {
-            "description": "Target file name of exported document",
-            "type": "string"
-          },
-          "firstPageHeaderFooter": {
-            "description": "Header/Footer settings name of the first page. Not set, the first page has the header and footer of the other pages",
-            "type": "string"
-          },
-          "fitToPage": {
-            "default": true,
-            "description": "Content should be scaled to fit the page",
-            "type": "boolean"
-          },
-          "followHTMLPresentationalHints": {
-            "default": true,
-            "description": "HTML presentational hints should be followed",
-            "type": "boolean"
-          },
-          "fullFonts": {
-            "default": false,
-            "description": "Embed full fonts instead of subsetting. When true, fonts are embedded completely without optimization, which gives full glyph coverage and keeps the resulting PDF easier to edit downstream, at the cost of a larger file. This is not a robustness switch: subsetting already keeps a font whole when it cannot be applied, while skipping it can itself fail on a damaged font.",
-            "type": "boolean"
-          },
-          "headerFooter": {
-            "description": "Header/Footer settings name",
-            "type": "string"
-          },
-          "headersColor": {
-            "description": "Color to be used for headers in the document. By default dark blue color (Polarion's default)",
-            "type": "string"
-          },
-          "imageDensity": {
-            "description": "Quality of PNG images converted from SVG",
-            "enum": [
-              "DPI_96",
-              "DPI_192",
-              "DPI_300",
-              "DPI_600"
-            ],
-            "type": "string"
-          },
-          "includeUnreferencedComments": {
-            "description": "Include unreferenced comments",
-            "type": "boolean"
-          },
-          "internalContent": {
-            "description": "Internal content",
-            "type": "string"
-          },
-          "language": {
-            "description": "Language in the exported document",
-            "type": "string"
-          },
-          "languageCustomField": {
-            "description": "ID of the LiveDoc custom field holding the document language as an ISO 639-1 code (e.g. 'docLanguage'). The field may be a text field or an enumeration; for an enumeration the option's ID is used, so option IDs must be ISO 639-1 codes. Leave empty to disable language injection",
-            "type": "string"
-          },
-          "linkRoleDirection": {
-            "description": "Direction of linked workitem roles resolution",
-            "enum": [
-              "BOTH",
-              "DIRECT",
-              "REVERSE"
-            ],
-            "type": "string"
-          },
-          "linkedWorkitemRoles": {
-            "description": "Specific Workitem roles",
-            "example": [
-              "has parent",
-              "depends on"
-            ],
-            "items": {
-              "description": "Specific Workitem roles",
-              "example": "[\"has parent\",\"depends on\"]",
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "localization": {
-            "description": "Localization settings name",
-            "type": "string"
-          },
-          "locationPath": {
-            "description": "Document path for export",
-            "example": "Specification/Product Specification",
-            "type": "string"
-          },
-          "markReferencedWorkitems": {
-            "description": "Referenced work items should be marked in the document",
-            "type": "boolean"
-          },
-          "metadataFields": {
-            "description": "CSV list of document field names or wildcard patterns to be exported as HTML meta (LiveDoc only)",
-            "items": {
-              "description": "CSV list of document field names or wildcard patterns to be exported as HTML meta (LiveDoc only)",
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "numberedListStyles": {
-            "description": "SCC styles to be applied to numbered lists in the document",
-            "type": "string"
-          },
-          "orientation": {
-            "default": "PORTRAIT",
-            "description": "Orientation of the output document",
-            "enum": [
-              "PORTRAIT",
-              "LANDSCAPE"
-            ],
-            "type": "string"
-          },
-          "paperSize": {
-            "default": "A4",
-            "description": "Standard paper sizes",
-            "enum": [
-              "A5",
-              "A4",
-              "A3",
-              "B5",
-              "B4",
-              "JIS_B5",
-              "JIS_B4",
-              "LETTER",
-              "LEGAL",
-              "LEDGER"
-            ],
-            "type": "string"
-          },
-          "pdfVariant": {
-            "default": "PDF_A_2B",
-            "description": "PDF variants",
-            "enum": [
-              "PDF_A_1A",
-              "PDF_A_1B",
-              "PDF_A_2A",
-              "PDF_A_2B",
-              "PDF_A_2U",
-              "PDF_A_3A",
-              "PDF_A_3B",
-              "PDF_A_3U",
-              "PDF_A_4E",
-              "PDF_A_4F",
-              "PDF_A_4U",
-              "PDF_UA_1",
-              "PDF_UA_2"
-            ],
-            "type": "string"
-          },
-          "projectId": {
-            "description": "The unique identifier for the project",
-            "example": "elibrary",
-            "type": "string"
-          },
-          "renderComments": {
-            "description": "Which comments should be rendered in the exported document",
-            "enum": [
-              "OPEN",
-              "ALL"
-            ],
-            "type": "string"
-          },
-          "renderNativeComments": {
-            "description": "Render native comments",
-            "type": "boolean"
-          },
-          "revision": {
-            "description": "The specific revision of the document",
-            "type": "string"
-          },
-          "testcaseFieldId": {
-            "description": "A boolean testcase field ID. Attachments will be downloaded only from the testcases which have True value in the provided field. Leaving field empty will process all testcases.",
-            "type": "string"
-          },
-          "urlQueryParameters": {
-            "additionalProperties": {
-              "description": "Map of attributes extracted from the URL",
-              "type": "string"
-            },
-            "description": "Map of attributes extracted from the URL",
-            "type": "object"
-          },
-          "watermark": {
-            "description": "Watermark content to be applied to the document",
-            "type": "boolean"
-          },
-          "webhooks": {
-            "description": "Webhooks settings name",
-            "type": "string"
-          },
-          "widgetId": {
-            "description": "A Live Report only: the ID of the one widget to export, under the title of the report, instead of the whole report. It is the ID of the widget's element on the page, the one with the class polarion-rp-widget-part, for example 'polarion_client1'.",
-            "type": "string"
+          "suspiciousWorkItems" : {
+            "$ref" : "#/components/schemas/WorkItemRefData"
           }
-        },
-        "type": "object"
+        }
       },
-      "JobDetails": {
-        "description": "Details of an asynchronous job: its status, its progress and the error message if it failed",
-        "properties": {
-          "errorMessage": {
-            "description": "Error message if the job failed or was cancelled",
-            "type": "string"
+      "WorkItemRefData" : {
+        "type" : "object",
+        "description" : "Data class representing a reference to a work item, including ID, project, layout, and revision",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "description" : "The unique identifier of the Work item"
           },
-          "progressMessage": {
-            "description": "What the job is doing right now, as long as it is running",
-            "type": "string"
+          "layout" : {
+            "type" : "string",
+            "description" : "Work item layout"
           },
-          "status": {
-            "description": "Status of an asynchronous job",
-            "enum": [
-              "IN_PROGRESS",
-              "SUCCESSFULLY_FINISHED",
-              "FAILED",
-              "CANCELLED"
-            ],
-            "example": "IN_PROGRESS",
-            "type": "string"
+          "link" : {
+            "type" : "string"
+          },
+          "project" : {
+            "type" : "string",
+            "description" : "The unique identifier of the project to which the Work item belongs"
+          },
+          "revision" : {
+            "type" : "string",
+            "description" : "The revision number of the Work item"
           }
-        },
-        "type": "object"
-      },
-      "PageInfo": {
-        "description": "Information about a specific page that failed validation, including its number and content.",
-        "properties": {
-          "content": {
-            "description": "The encoded content of the page that failed validation",
-            "type": "string"
-          },
-          "number": {
-            "description": "The number of the page that failed validation",
-            "format": "int32",
-            "type": "integer"
-          }
-        },
-        "type": "object"
-      },
-      "Revision": {
-        "description": "Revision details",
-        "properties": {
-          "author": {
-            "description": "The author of the revision",
-            "type": "string"
-          },
-          "baseline": {
-            "description": "The baseline of the revision",
-            "type": "string"
-          },
-          "date": {
-            "description": "The date of the revision",
-            "type": "string"
-          },
-          "description": {
-            "description": "The description of the revision",
-            "type": "string"
-          },
-          "name": {
-            "description": "The name of the revision",
-            "type": "string"
-          }
-        },
-        "type": "object"
-      },
-      "RolesInfo": {
-        "description": "Roles available to grant in a given scope",
-        "properties": {
-          "globalRoles": {
-            "description": "Roles defined for the whole repository",
-            "items": {
-              "description": "Roles defined for the whole repository",
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "projectRoles": {
-            "description": "Roles defined for the project of the scope; empty in global scope",
-            "items": {
-              "description": "Roles defined for the project of the scope; empty in global scope",
-              "type": "string"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "globalRoles",
-          "projectRoles"
-        ],
-        "type": "object"
-      },
-      "SettingName": {
-        "properties": {
-          "name": {
-            "description": "The name of the setting",
-            "type": "string"
-          },
-          "scope": {
-            "description": "The scope of the setting",
-            "type": "string"
-          }
-        },
-        "type": "object"
-      },
-      "SettingsModel": {
-        "description": "Settings model",
-        "properties": {
-          "bundleTimestamp": {
-            "description": "The bundle timestamp of the setting",
-            "type": "string"
-          }
-        },
-        "type": "object"
-      },
-      "StylePackageWeightInfo": {
-        "properties": {
-          "name": {
-            "description": "The name of the setting",
-            "type": "string"
-          },
-          "scope": {
-            "description": "The scope of the setting",
-            "type": "string"
-          },
-          "weight": {
-            "description": "The weight of the setting",
-            "format": "float",
-            "type": "number"
-          }
-        },
-        "type": "object"
-      },
-      "TestRunAttachment": {
-        "properties": {
-          "fileName": {
-            "type": "string"
-          },
-          "id": {
-            "type": "string"
-          },
-          "revision": {
-            "type": "string"
-          }
-        },
-        "type": "object"
-      },
-      "Version": {
-        "description": "Details about the software version",
-        "properties": {
-          "automaticModuleName": {
-            "description": "The automatic module name",
-            "type": "string"
-          },
-          "bundleBuildTimestamp": {
-            "description": "The build timestamp of the bundle",
-            "type": "string"
-          },
-          "bundleName": {
-            "description": "The name of the bundle",
-            "type": "string"
-          },
-          "bundleVendor": {
-            "description": "The vendor of the bundle",
-            "type": "string"
-          },
-          "bundleVersion": {
-            "description": "The version of the bundle",
-            "type": "string"
-          },
-          "projectURL": {
-            "description": "The project URL",
-            "type": "string"
-          },
-          "supportEmail": {
-            "description": "Support email for the bundle",
-            "type": "string"
-          }
-        },
-        "type": "object"
-      },
-      "WebhooksStatus": {
-        "properties": {
-          "enabled": {
-            "type": "boolean"
-          }
-        },
-        "type": "object"
-      },
-      "WidthValidationResult": {
-        "description": "Result of the width validation process",
-        "properties": {
-          "invalidPages": {
-            "$ref": "#/components/schemas/PageInfo"
-          },
-          "suspiciousWorkItems": {
-            "$ref": "#/components/schemas/WorkItemRefData"
-          }
-        },
-        "type": "object"
-      },
-      "WorkItemRefData": {
-        "description": "Data class representing a reference to a work item, including ID, project, layout, and revision",
-        "properties": {
-          "id": {
-            "description": "The unique identifier of the Work item",
-            "type": "string"
-          },
-          "layout": {
-            "description": "Work item layout",
-            "type": "string"
-          },
-          "link": {
-            "type": "string"
-          },
-          "project": {
-            "description": "The unique identifier of the project to which the Work item belongs",
-            "type": "string"
-          },
-          "revision": {
-            "description": "The revision number of the Work item",
-            "type": "string"
-          }
-        },
-        "type": "object"
+        }
       }
     }
-  },
-  "tags": [
-    {
-      "description": "Operations related to PDF-exporter settings management",
-      "name": "Settings"
-    }
-  ]
+  }
 }
